@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Play Game | Warpath</title>
+    <meta
+      name="description"
+      content="Run the Warpath exploration phase: shuffle the scenario deck, manage your pool, and reference exploration skill actions."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=15" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/" aria-current="page">Play Game</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Play Game</p>
+        <p class="eyebrow">Exploration phase</p>
+        <h1>Play Game</h1>
+        <p class="page-hero-text">
+          Shuffle the scenario deck, draw three to the pool, and use exploration skill actions to
+          shape the fight. When the defender chooses a scenario, open it for the full rules and
+          battle map.
+        </p>
+        <div class="page-hero-actions">
+          <a
+            class="button button-secondary"
+            href="https://www.owlbear.rodeo/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Owlbear Rodeo</a>
+          <a class="button button-secondary" href="/rules/#order-of-play">Order of Play</a>
+        </div>
+      </div>
+
+      <main class="play-page">
+        <section class="play-section" aria-labelledby="exploration-title">
+          <div class="play-toolbar">
+            <button class="button button-primary" id="start-exploration" type="button">
+              Start Exploration Phase
+            </button>
+            <button class="button button-secondary" id="open-skill-actions" type="button">
+              Skill Actions
+            </button>
+            <button class="button button-ghost hidden" id="reset-session" type="button">
+              Reset Session
+            </button>
+          </div>
+
+          <div class="play-status" id="play-status" aria-live="polite">
+            <p class="play-status-empty" id="play-status-empty">
+              Exploration has not started. Roll for attacker and defender at the table, then start
+              the phase to shuffle the deck and draw three scenarios to the pool.
+            </p>
+            <div class="play-status-active hidden" id="play-status-active">
+              <span><strong id="pool-count">0</strong> in pool</span>
+              <span class="play-status-sep" aria-hidden="true">·</span>
+              <span><strong id="deck-count">0</strong> left in deck</span>
+              <span class="play-status-sep" aria-hidden="true">·</span>
+              <span><strong id="discarded-count">0</strong> discarded</span>
+            </div>
+          </div>
+
+          <div class="play-empty" id="play-empty">
+            <h2 id="exploration-title">Ready the Scenario Pool</h2>
+            <ul class="rule-list play-reminder-list">
+              <li>Roll for attacker and defender</li>
+              <li>Draw 3 scenarios to the pool</li>
+              <li>Take alternating exploration skill actions (attacker first)</li>
+              <li>Defender chooses a scenario from the pool</li>
+              <li>Reaction phase: defender then attacker take one more action each</li>
+            </ul>
+          </div>
+
+          <div class="play-session hidden" id="play-session">
+            <div class="play-section-heading">
+              <h2 id="pool-title">Scenario Pool</h2>
+              <p>Select scenarios to discard, or click a card to read the full rules.</p>
+            </div>
+
+            <div class="scenario-pool" id="scenario-pool"></div>
+
+            <div class="play-pool-actions">
+              <button
+                class="button button-primary"
+                id="discard-selected"
+                type="button"
+                disabled
+              >
+                Discard Selected
+              </button>
+              <div class="play-draw-group" role="group" aria-label="Draw additional scenarios">
+                <span class="play-draw-label">Draw to pool:</span>
+                <button class="button button-secondary" id="draw-1" type="button" disabled>
+                  +1
+                </button>
+                <button class="button button-secondary" id="draw-2" type="button" disabled>
+                  +2
+                </button>
+                <button class="button button-secondary" id="draw-3" type="button" disabled>
+                  +3
+                </button>
+              </div>
+            </div>
+            <p class="play-deck-empty hidden" id="deck-empty-message">
+              No scenarios left in the deck.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Warpath companion site.</p>
+      </footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <dialog class="site-modal" id="skill-actions-modal" aria-labelledby="skill-actions-modal-title">
+      <div class="site-modal-panel">
+        <header class="site-modal-header">
+          <h2 id="skill-actions-modal-title">Exploration Skill Actions</h2>
+          <button class="site-modal-close" type="button" data-close-modal aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="site-modal-body" id="skill-actions-modal-body"></div>
+      </div>
+    </dialog>
+
+    <dialog class="site-modal site-modal-wide" id="scenario-detail-modal" aria-labelledby="scenario-detail-title">
+      <div class="site-modal-panel">
+        <header class="site-modal-header">
+          <div class="site-modal-heading">
+            <p class="eyebrow" id="scenario-detail-type"></p>
+            <h2 id="scenario-detail-title"></h2>
+            <p class="scenario-detail-location" id="scenario-detail-location"></p>
+          </div>
+          <button class="site-modal-close" type="button" data-close-modal aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="site-modal-body scenario-detail-body" id="scenario-detail-body"></div>
+      </div>
+    </dialog>
+
+    <script src="/data/scenarios.js"></script>
+    <script src="/js/scenario-detail.js?v=2"></script>
+    <script src="/data/skill-actions.js"></script>
+    <script src="/js/skill-actions-table.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/play/play.js"></script>
+  </body>
+</html>

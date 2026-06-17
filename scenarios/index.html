@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scenarios | Warpath</title>
+    <meta
+      name="description"
+      content="Browse all Warpath scenarios: narrative, battlefield setup, deployment, and victory conditions."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=15" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/scenarios/" aria-current="page">Scenarios</a>
+          <a href="/coop/">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Scenarios</p>
+        <p class="eyebrow">Scenario library</p>
+        <h1>Scenario Library</h1>
+        <p class="page-hero-text">
+          Browse all Warpath scenarios — narrative, battlefield setup, deployment, and victory
+          conditions.
+        </p>
+      </div>
+
+      <main class="scenarios-page">
+        <div class="scenarios-toolbar">
+          <div class="scenarios-filter" id="scenarios-filter" role="group" aria-label="Filter by scenario type"></div>
+          <a class="button button-secondary" href="/play/">Run Exploration Phase</a>
+        </div>
+
+        <p class="scenarios-count" id="scenarios-count" aria-live="polite"></p>
+        <div class="scenario-library-grid" id="scenario-library"></div>
+      </main>
+
+      <footer class="site-footer"><p>Warpath companion site.</p></footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <dialog class="site-modal site-modal-wide" id="scenarios-detail-modal" aria-labelledby="scenarios-detail-title">
+      <div class="site-modal-panel">
+        <header class="site-modal-header">
+          <div class="site-modal-heading">
+            <p class="eyebrow" id="scenarios-detail-type"></p>
+            <h2 id="scenarios-detail-title"></h2>
+            <p class="scenario-detail-location" id="scenarios-detail-location"></p>
+          </div>
+          <button class="site-modal-close" type="button" data-close-modal aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="site-modal-body scenario-detail-body" id="scenarios-detail-body"></div>
+      </div>
+    </dialog>
+
+    <script src="/data/scenarios.js"></script>
+    <script src="/js/scenario-detail.js?v=2"></script>
+    <script src="/nav.js"></script>
+    <script src="/scenarios/scenarios.js"></script>
+  </body>
+</html>

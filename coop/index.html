@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Co-op Campaigns | Warpath</title>
+    <meta
+      name="description"
+      content="Warpath co-op and PVE campaigns: linked missions, siege arcs, and full campaign materials."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=17" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/" aria-current="page">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Co-op Campaigns</p>
+        <p class="eyebrow">PVE &amp; co-op play</p>
+        <h1>Co-op Campaigns</h1>
+        <p class="page-hero-text">
+          Linked mission arcs for cooperative Warpath play. Choose a campaign for the full hook,
+          overview, mission rules, and campaign consequences.
+        </p>
+      </div>
+
+      <main class="coop-page">
+        <div class="coop-campaign-grid" id="coop-campaign-grid"></div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Warpath companion site. Co-op campaigns use the same core rules as PVP play.</p>
+      </footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/data/campaigns.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/coop/coop.js"></script>
+  </body>
+</html>

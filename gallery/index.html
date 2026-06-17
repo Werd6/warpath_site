@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gallery | Warpath</title>
+    <meta
+      name="description"
+      content="Warpath gallery: scenario battle maps and future character and warband art."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=15" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/">Co-op Campaigns</a>
+          <a href="/gallery/" aria-current="page">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Gallery</p>
+        <p class="eyebrow">Visual reference</p>
+        <h1>Gallery</h1>
+        <p class="page-hero-text">
+          Scenario battle maps and visual references for Warpath. Click a map to view it larger.
+        </p>
+      </div>
+
+      <main class="gallery-page is-filter-all">
+        <div class="gallery-toolbar">
+          <div class="gallery-filter" role="tablist" aria-label="Gallery categories">
+            <button
+              type="button"
+              class="gallery-filter-chip is-active"
+              role="tab"
+              id="gallery-filter-all"
+              aria-selected="true"
+              data-gallery-filter="all"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-chip"
+              role="tab"
+              id="gallery-filter-maps"
+              aria-selected="false"
+              data-gallery-filter="maps"
+            >
+              Maps
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-chip"
+              role="tab"
+              id="gallery-filter-warleaders"
+              aria-selected="false"
+              data-gallery-filter="warleaders"
+            >
+              Warleaders
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-chip"
+              role="tab"
+              id="gallery-filter-warbands"
+              aria-selected="false"
+              data-gallery-filter="warbands"
+            >
+              Warbands
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-chip"
+              role="tab"
+              id="gallery-filter-other-art"
+              aria-selected="false"
+              data-gallery-filter="other-art"
+            >
+              Other Art
+            </button>
+          </div>
+        </div>
+
+        <section
+          class="gallery-panel is-active"
+          id="gallery-panel-maps"
+          role="tabpanel"
+          aria-labelledby="gallery-filter-maps"
+        >
+          <h2 class="gallery-category-title">Maps</h2>
+          <div class="gallery-maps-grid" id="gallery-maps"></div>
+        </section>
+
+        <section
+          class="gallery-panel is-active"
+          id="gallery-panel-warleaders"
+          role="tabpanel"
+          aria-labelledby="gallery-filter-warleaders"
+        >
+          <h2 class="gallery-category-title">Warleaders</h2>
+          <div class="gallery-maps-grid gallery-art-grid" id="gallery-warleaders"></div>
+        </section>
+
+        <section
+          class="gallery-panel is-active"
+          id="gallery-panel-warbands"
+          role="tabpanel"
+          aria-labelledby="gallery-filter-warbands"
+        >
+          <h2 class="gallery-category-title">Warbands</h2>
+          <div class="gallery-maps-grid gallery-art-grid" id="gallery-warbands"></div>
+        </section>
+
+        <section
+          class="gallery-panel is-active"
+          id="gallery-panel-other-art"
+          role="tabpanel"
+          aria-labelledby="gallery-filter-other-art"
+        >
+          <h2 class="gallery-category-title">Other Art</h2>
+          <p class="gallery-empty">Additional artwork coming soon.</p>
+        </section>
+
+        <aside class="gallery-disclaimer" aria-label="Artwork disclaimer">
+          <p>All artwork, unless otherwise stated, is AI generated.</p>
+          <p>
+            If you want to provide non-AI-generated art, you can contact me at
+            <a href="mailto:bespoke.it.llc@gmail.com">bespoke.it.llc@gmail.com</a>.
+          </p>
+        </aside>
+      </main>
+
+      <footer class="site-footer"><p>Warpath companion site.</p></footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <dialog class="site-modal site-modal-wide" id="gallery-map-modal" aria-labelledby="gallery-map-title">
+      <div class="site-modal-panel">
+        <header class="site-modal-header">
+          <div class="site-modal-heading">
+            <p class="eyebrow" id="gallery-map-type"></p>
+            <h2 id="gallery-map-title"></h2>
+          </div>
+          <button class="site-modal-close" type="button" data-close-modal aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="site-modal-body gallery-map-modal-body" id="gallery-map-body"></div>
+        <div class="scenario-modal-actions" id="gallery-map-actions"></div>
+      </div>
+    </dialog>
+
+    <script src="/data/scenarios.js"></script>
+    <script src="/data/coop-scenarios.js"></script>
+    <script src="/data/gallery-art.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/gallery/gallery.js?v=3"></script>
+  </body>
+</html>

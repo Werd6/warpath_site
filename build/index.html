@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build Squad | Warpath</title>
+    <meta
+      name="description"
+      content="Build your Warpath squad: roll a theme and warleader class, then use recommended Pathfinder 2e tools for your warleader and warband."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=5" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/" aria-current="page">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Build Squad</p>
+        <p class="eyebrow">Squad building</p>
+        <h1>Build a Squad</h1>
+        <p class="page-hero-text">
+          Roll your squad theme and warleader class, build your warleader first, then recruit a
+          themed warband at your agreed game level. Your warband budget is always
+          <strong>120 XP</strong> — name every unit on the roster.
+        </p>
+        <div class="page-hero-actions">
+          <a class="button button-secondary" href="/rules/#building-squad">Read Squad Rules</a>
+        </div>
+      </div>
+
+      <main class="build-page">
+        <section class="build-section" aria-labelledby="seed-title">
+          <div class="build-section-heading">
+            <h2 id="seed-title">Roll Your Squad Seed</h2>
+            <p>Start with a random theme and warleader class from the Warpath tables.</p>
+          </div>
+
+          <div class="randomizer-card build-roller">
+            <button class="button button-primary full-width" id="roll-seed-button" type="button">
+              Roll Random Squad Seed
+            </button>
+
+            <div class="seed-result hidden" id="seed-result" aria-live="polite">
+              <div class="result-row">
+                <span class="result-label">Theme Roll</span>
+                <strong id="theme-roll">—</strong>
+              </div>
+              <div class="result-main">
+                <span class="result-label">Theme</span>
+                <strong id="theme-name">—</strong>
+                <p id="theme-details">—</p>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Class Roll</span>
+                <strong id="class-roll">—</strong>
+              </div>
+              <div class="result-main">
+                <span class="result-label">Warleader Class</span>
+                <strong id="class-name">—</strong>
+              </div>
+              <div class="result-actions">
+                <button class="button button-secondary" id="roll-again-button" type="button">
+                  Roll Again
+                </button>
+                <a class="button button-ghost hidden" id="build-this-squad" href="/build/">
+                  Build This Squad
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="build-section" aria-labelledby="tools-title">
+          <div class="build-section-heading">
+            <h2 id="tools-title">Recommended Tools</h2>
+            <p>Use these external Pathfinder 2e tools to build your warleader, plan your warband, and run combat.</p>
+          </div>
+
+          <div class="tool-grid">
+            <article class="tool-card">
+              <div class="tool-card-header">
+                <span class="tool-step">1</span>
+                <h3>Pathbuilder 2e</h3>
+              </div>
+              <div class="tool-card-body">
+                <p>
+                  Build your warleader PC at your agreed game level. Use permanent gear only — no
+                  consumables or currency.
+                </p>
+              </div>
+              <div class="tool-card-actions">
+                <a
+                  class="button button-primary"
+                  href="https://pathbuilder2e.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Pathbuilder 2e
+                </a>
+                <p class="tool-card-external-hint">Opens in new tab</p>
+              </div>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-header">
+                <span class="tool-step">2</span>
+                <h3>PF2 Encounter Builder</h3>
+              </div>
+              <div class="tool-card-body">
+                <p>
+                  Search for creatures that fit your squad theme and plan your warband within the
+                  120 XP budget.
+                </p>
+                <p class="tool-card-note">
+                  Budget is always 120 XP; CR costs auto-scale with your game level.
+                  <a class="inline-link" href="/rules/#warband">Warband rules</a>
+                </p>
+              </div>
+              <div class="tool-card-actions">
+                <a
+                  class="button button-primary"
+                  href="https://maxiride.github.io/pf2e-encounters/#/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Encounter Builder
+                </a>
+                <p class="tool-card-external-hint">Opens in new tab</p>
+              </div>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-header">
+                <span class="tool-step">3</span>
+                <h3>Pathfinder Dashboard</h3>
+              </div>
+              <div class="tool-card-body">
+                <p>
+                  Track monster stat blocks, HP, conditions, and initiative during your Warpath
+                  battles.
+                </p>
+              </div>
+              <div class="tool-card-actions">
+                <a
+                  class="button button-primary"
+                  href="https://pathfinderdashboard.com/#!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Pathfinder Dashboard
+                </a>
+                <p class="tool-card-external-hint">Opens in new tab</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="build-section build-reminders" aria-labelledby="reminders-title">
+          <h2 id="reminders-title">Quick Reminders</h2>
+          <ul>
+            <li>
+              Agree on game level with your opponent before building.
+              <a class="inline-link" href="/rules/#order-of-play">Order of play</a>
+            </li>
+            <li>
+              Your warband matches a severe encounter at your level and is always
+              <strong>120 XP</strong>.
+              <a class="inline-link" href="/rules/#warband">Warband rules</a>
+            </li>
+            <li>
+              Recruit units with the skill and Recall Knowledge DC listed on each creature's
+              statblock.
+              <a class="inline-link" href="/rules/#recruitment-phase">Recruitment phase</a>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Warpath companion site. External tools are third-party Pathfinder 2e resources.</p>
+      </footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/data/themes.js"></script>
+    <script src="/data/classes.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/js/squad-seed.js"></script>
+    <script src="/build/build.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+WarpathSquadSeed.initSquadSeed({ showBuildLink: true });

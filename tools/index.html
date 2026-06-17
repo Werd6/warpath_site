@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tools | Warpath</title>
+    <meta
+      name="description"
+      content="Warpath tools: generate printable paper standees with Pathfinder 2e size presets."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=16" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/" aria-current="page">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Tools</p>
+        <p class="eyebrow">Printable minis</p>
+        <h1>Paper Standees</h1>
+        <p class="page-hero-text">
+          Upload creature or character art, assign a Pathfinder 2e size to each image, and download
+          print-ready standee sheets. Cut along the guides, fold on the line, and insert the tab
+          into the base.
+        </p>
+      </div>
+
+      <main class="tools-page">
+        <section class="build-section" aria-labelledby="upload-title">
+          <div class="build-section-heading">
+            <h2 id="upload-title">Add Images</h2>
+            <p>
+              Choose one or more PNG, JPG, or WebP files. Each image becomes a fold-over standee
+              with a paper base.
+            </p>
+          </div>
+
+          <div class="standee-dropzone randomizer-card" id="standee-dropzone">
+            <input
+              class="standee-file-input"
+              id="standee-file-input"
+              type="file"
+              accept="image/*"
+              multiple
+            />
+            <label class="standee-dropzone-label" for="standee-file-input">
+              <strong>Choose images</strong>
+              <span>or drag and drop files here</span>
+            </label>
+          </div>
+
+          <p class="standee-status" id="standee-status" aria-live="polite"></p>
+        </section>
+
+        <section
+          class="build-section standee-queue-section hidden"
+          id="standee-queue-section"
+          aria-labelledby="queue-title"
+        >
+          <div class="build-section-heading">
+            <h2 id="queue-title">Standee Queue</h2>
+            <p>
+              Pick a Pathfinder size for each image. Figure height follows PF grid space (Tiny
+              through Gargantuan).
+            </p>
+          </div>
+
+          <div class="standee-queue-wrap">
+            <table class="standee-queue-table">
+              <thead>
+                <tr>
+                  <th scope="col">Preview</th>
+                  <th scope="col">File</th>
+                  <th scope="col">Size</th>
+                  <th scope="col"><span class="visually-hidden">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="standee-queue-body"></tbody>
+            </table>
+          </div>
+
+          <div class="standee-actions">
+            <button class="button button-secondary" id="standee-clear-button" type="button">
+              Clear all
+            </button>
+            <button class="button button-primary" id="standee-generate-button" type="button">
+              Generate sheets
+            </button>
+          </div>
+        </section>
+
+        <section
+          class="build-section standee-output-section hidden"
+          id="standee-output-section"
+          aria-labelledby="output-title"
+        >
+          <div class="build-section-heading">
+            <h2 id="output-title">Print Sheets</h2>
+            <p id="standee-output-summary"></p>
+          </div>
+
+          <p class="standee-print-note">
+            Print at <strong>100% scale</strong> (actual size). Do not use “Fit to page” or your
+            standees will be the wrong size.
+          </p>
+
+          <p class="standee-warning hidden" id="standee-warnings" role="status"></p>
+
+          <div class="standee-sheet-grid" id="standee-sheet-grid"></div>
+        </section>
+
+        <section class="build-section standee-help" aria-labelledby="sizes-title">
+          <div class="build-section-heading">
+            <h2 id="sizes-title">Pathfinder Size Presets</h2>
+            <p>Standee figure heights are tuned to Pathfinder 2e creature space on the grid.</p>
+          </div>
+
+          <div class="standee-size-grid">
+            <div class="info-card">
+              <h3>Tiny</h3>
+              <p>Less than 5 ft space · 0.5&quot; figure</p>
+            </div>
+            <div class="info-card">
+              <h3>Small</h3>
+              <p>5 ft space · 0.75&quot; figure</p>
+            </div>
+            <div class="info-card">
+              <h3>Medium</h3>
+              <p>5 ft space · 1.0&quot; figure</p>
+            </div>
+            <div class="info-card">
+              <h3>Large</h3>
+              <p>10 ft space · 2.0&quot; figure</p>
+            </div>
+            <div class="info-card">
+              <h3>Huge</h3>
+              <p>15 ft space · 3.0&quot; figure</p>
+            </div>
+            <div class="info-card">
+              <h3>Gargantuan</h3>
+              <p>20 ft or more space · 4.0&quot; figure</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Warpath companion site. Standee sheets are generated locally in your browser.</p>
+      </footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/js/standee-sizes.js"></script>
+    <script src="/js/standee-render.js"></script>
+    <script src="/nav.js"></script>
+    <script src="/js/standee-tool.js"></script>
+  </body>
+</html>

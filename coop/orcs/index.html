@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Orcs | Co-op Campaign | Warpath</title>
+    <meta
+      name="description"
+      content="Warpath co-op campaign: The Orcs — Siege of Uringen. Full hook, overview, and mission rules."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=20" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/" aria-current="page">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb">
+          <a href="/">Home</a> / <a href="/coop/">Co-op Campaigns</a> / The Orcs
+        </p>
+        <p class="eyebrow">Co-op campaign</p>
+        <h1 id="campaign-title">The Orcs</h1>
+        <p class="page-hero-text" id="campaign-summary"></p>
+        <div class="page-hero-actions" id="campaign-hero-actions"></div>
+      </div>
+
+      <main class="coop-page coop-campaign-hub">
+        <div class="coop-campaign-layout">
+          <div id="campaign-toc"></div>
+          <div class="coop-campaign-content" id="campaign-content"></div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Warpath companion site. Enemy unit lists are on Pathfinder Dashboard.</p>
+      </footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+
+    <dialog class="site-modal site-modal-wide" id="coop-mission-modal" aria-labelledby="coop-mission-title">
+      <div class="site-modal-panel">
+        <header class="site-modal-header">
+          <div class="site-modal-heading">
+            <p class="eyebrow" id="coop-mission-type"></p>
+            <h2 id="coop-mission-title"></h2>
+            <p class="scenario-detail-location" id="coop-mission-meta"></p>
+          </div>
+          <button class="site-modal-close" type="button" data-close-modal aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="site-modal-body scenario-detail-body" id="coop-mission-body"></div>
+      </div>
+    </dialog>
+
+    <script src="/data/campaigns.js?v=2"></script>
+    <script src="/data/coop-scenarios.js"></script>
+    <script src="/js/scenario-detail.js?v=2"></script>
+    <script src="/nav.js"></script>
+    <script src="/coop/orcs/campaign.js?v=2"></script>
+  </body>
+</html>

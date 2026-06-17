@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+.cursor/
+*.log
+
+# Dev-only — not served by the site
+paper_standees_prototype/
+partials/
