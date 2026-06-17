@@ -326,10 +326,11 @@ window.WarpathScenarioDetail = window.WarpathScenarioDetail || {};
     ${renderSection("Narrative", scenario.narrative, { narrative: true })}
     ${renderSection("Battlefield Setup", scenario.battlefield?.setup, {
       meta: scenario.battlefield?.size,
+      plain: true,
     })}
-    ${renderObjects(scenario.objects)}
-    ${renderSection("Deployment", scenario.deployment)}
-    ${renderSection("Scenario Rules", scenario.rules)}
+    ${renderObjects(scenario.objects, { plain: true })}
+    ${renderSection("Deployment", scenario.deployment, { plain: true })}
+    ${renderSection("Scenario Rules", scenario.rules, { plain: true })}
     ${renderVictory(scenario.victory)}
     ${renderSection("Designer Intent", scenario.designerIntent, { narrative: true })}
   `;
