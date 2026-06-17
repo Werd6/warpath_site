@@ -1945,6 +1945,25 @@ button.inline-link.coop-copy-import:disabled {
   background: #0a0a0a;
 }
 
+@media (max-width: 768px) {
+  .scenario-map {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+  }
+
+  .scenario-map .scenario-map-image,
+  .scenario-map .gallery-map-image-large {
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: unset;
+    display: block;
+  }
+}
+
 .scenario-map-placeholder {
   display: flex;
   flex-direction: column;
