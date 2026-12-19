@@ -1,0 +1,286 @@
+/* Exploration phase: skills table + scenario pool */
+:root { --accent-dim: rgba(86, 179, 137, 0.12); --accent-bright: var(--accent, #56b389); }
+.exploration-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+.exploration-layout__top {
+  display: grid;
+  gap: 1rem;
+}
+.exploration-panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(16,16,16,0.92);
+  padding: 0.85rem 1rem 1rem;
+}
+.exploration-panel--skills {
+  padding-bottom: 1.25rem;
+}
+.exploration-notes-slot {
+  min-height: 14rem;
+}
+.exploration-notes-slot .notes-sheet {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-height: none;
+  box-shadow: none;
+}
+.exploration-panel h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.exploration-status {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.exploration-dice {
+  margin-top: 0.75rem;
+}
+.table-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.table-scroll-hint {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.exploration-host-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.data-table,
+.matrix-table,
+.skill-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table caption,
+.matrix-table caption,
+.skill-table caption {
+  caption-side: top;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th,
+.data-table td,
+.matrix-table th,
+.matrix-table td,
+.skill-table th,
+.skill-table td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th,
+.matrix-table thead th,
+.skill-table thead th {
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.data-table tbody tr:nth-child(even),
+.skill-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.data-table tbody tr:hover,
+.skill-table tbody tr:hover {
+  background: var(--accent-dim);
+}
+
+.matrix-table td {
+  min-width: 7.5rem;
+}
+
+.matrix-table .creature-tag {
+  display: inline-block;
+  margin: 0.15rem 0.2rem 0.15rem 0;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  background: rgba(86, 179, 137, 0.12);
+  border: 1px solid rgba(86, 179, 137, 0.24);
+}
+
+.skill-table th:first-child,
+.skill-table td:first-child {
+  min-width: 9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.skill-table td {
+  min-width: 11rem;
+  line-height: 1.45;
+}
+
+.skill-name-group {
+  display: block;
+  line-height: 1.35;
+}
+
+.play-pool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.play-draw-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.play-draw-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.play-deck-empty {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.scenario-pool {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.scenario-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease;
+}
+
+.scenario-card:hover,
+.scenario-card:focus-within {
+  border-color: rgba(86, 179, 137, 0.45);
+}
+
+.scenario-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem 0;
+}
+
+.scenario-card-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.scenario-card-select input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+
+.scenario-card-index {
+  font-variant-numeric: tabular-nums;
+}
+
+.scenario-type {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(86, 179, 137, 0.35);
+  color: var(--accent);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.scenario-card-body {
+  flex: 1;
+  width: 100%;
+  padding: 0.85rem 1rem 1.1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scenario-card-body h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.scenario-card-location {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .scenario-pool {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scenario-library-grid,
+  .gallery-maps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .scenario-pool {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-library-grid,
+  .gallery-maps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scenarios-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .play-pool-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

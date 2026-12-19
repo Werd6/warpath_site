@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Armies — Warpath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css?v=recovery4" />
+  </head>
+  <body>
+    <div class="wrap wrap-wide" id="page-wrap">
+      <header class="site-header">
+        <a class="brand" href="/">WARPATH</a>
+        <input type="checkbox" id="nav-open" class="nav-open" />
+        <label for="nav-open" class="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="site-nav" class="site-nav">
+          <a href="/account/">Account</a>
+          <a href="/armies/" aria-current="page">Armies</a>
+          <a href="/lobby/">Lobby</a>
+          <a href="/online/">Play Online</a>
+          <a href="/">Companion site</a>
+        </nav>
+      </header>
+      <main>
+        <h1>Army builder</h1>
+        <p class="meta" id="page-intro">
+          Roll a theme and class, import your warleader, then assemble a roster of units with statblock links and art.
+        </p>
+        <p class="status" id="status" role="status"></p>
+
+        <section class="card stack" id="list-view">
+          <div class="row">
+            <h2>Your armies</h2>
+            <a class="button" href="/armies/new/">New army</a>
+          </div>
+          <div id="army-list" class="meta">Loading…</div>
+        </section>
+
+        <section id="detail-view" hidden>
+          <p class="meta"><a href="/armies/">&larr; All armies</a></p>
+          <div id="detail" class="army-builder"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/js/armies.js?v=recovery4"></script>
+  </body>
+</html>

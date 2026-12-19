@@ -1,0 +1,32 @@
+{
+  "id": "aon-monster-seed-air-elemental",
+  "aonType": "monster",
+  "aonId": null,
+  "sourceUrl": null,
+  "name": "Living Whirlwind",
+  "level": 5,
+  "size": "Large",
+  "traits": ["air", "elemental"],
+  "family": "elemental",
+  "edition": "remaster",
+  "alignment": null,
+  "attribution": "Warpath M3 seed fixture for theme filtering (The Veiled Court / elemental themes).",
+  "recallKnowledge": { "skill": "nature", "dc": 20, "traditionHint": "Elemental" },
+  "perception": 10,
+  "ac": 24,
+  "hp": 50,
+  "saves": { "fortitude": 10, "reflex": 16, "will": 10 },
+  "speeds": { "fly": 50 },
+  "skills": { "acrobatics": 16, "stealth": 16 },
+  "immunities": ["bleed", "paralyzed", "poison", "sleep"],
+  "attacks": [{ "name": "gust", "bonus": 14, "damage": "2d6+4 bludgeoning", "traits": ["air"] }],
+  "abilities": ["Disperse"],
+  "spells": [],
+  "variants": {
+    "normal": { "available": true },
+    "weak": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." },
+    "elite": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." }
+  },
+  "baseSizeFt": 10,
+  "missingFields": ["sourceUrl", "aonId"]
+}

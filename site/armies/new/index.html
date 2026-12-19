@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New army — Warpath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css?v=mobile1" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="/">WARPATH</a>
+        <input type="checkbox" id="nav-open" class="nav-open" />
+        <label for="nav-open" class="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="site-nav" class="site-nav">
+          <a href="/account/">Account</a>
+          <a href="/armies/">Armies</a>
+          <a href="/lobby/">Lobby</a>
+          <a href="/online/">Play Online</a>
+          <a href="/">Companion site</a>
+        </nav>
+      </header>
+      <main>
+        <h1>New army</h1>
+        <p class="meta">
+          Pick a level and roll the seed first. You’ll name the army after you see the theme and class.
+        </p>
+        <p class="status" id="status" role="status"></p>
+
+        <section class="card stack">
+          <form id="create-form" class="stack">
+            <label>Level
+              <input name="level" type="number" min="1" max="20" step="1" value="1" required />
+            </label>
+            <button type="submit">Roll seed &amp; continue</button>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/js/armies-new.js"></script>
+  </body>
+</html>

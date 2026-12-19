@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lobby — Warpath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css?v=mobile1" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="/">WARPATH</a>
+        <input type="checkbox" id="nav-open" class="nav-open" />
+        <label for="nav-open" class="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="site-nav" class="site-nav">
+          <a href="/account/">Account</a>
+          <a href="/armies/">Armies</a>
+          <a href="/lobby/" aria-current="page">Lobby</a>
+          <a href="/online/">Play Online</a>
+          <a href="/">Companion site</a>
+        </nav>
+      </header>
+      <main>
+        <h1>Lobby</h1>
+        <p class="meta">A room holds two seats. The level is a lobby setting for later army checks. It does not start a battle.</p>
+        <p class="status" id="status" role="status"></p>
+
+        <section class="card stack">
+          <h2>Create a room</h2>
+          <form id="create-form" class="row">
+            <label>Level (optional)
+              <input id="level" name="level" type="number" min="1" max="20" step="1" inputmode="numeric" />
+            </label>
+            <button type="submit">Create room</button>
+          </form>
+        </section>
+
+        <section class="card stack">
+          <h2>Join with a code</h2>
+          <form id="join-form" class="row">
+            <label>Invite code <input id="code" name="code" autocomplete="off" required /></label>
+            <button type="submit">Join</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Your rooms</h2>
+          <div id="rooms" class="meta">Loading…</div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/js/lobby.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/maps/scenarios/:file",
+      "destination": "/gallery/scenarios/:file",
+      "permanent": true
+    },
+    {
+      "source": "/maps/:file",
+      "destination": "/gallery/scenarios/:file",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(account|armies|lobby|vtt|warleaders|online)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
+      "source": "/(js|css|data)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
+}

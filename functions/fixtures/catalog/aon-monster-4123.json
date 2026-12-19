@@ -1,0 +1,50 @@
+{
+  "id": "aon-monster-4123",
+  "aonType": "monster",
+  "aonId": 4123,
+  "sourceUrl": "https://2e.aonprd.com/Monsters.aspx?ID=4123",
+  "name": "Young Cloud Dragon",
+  "level": 10,
+  "size": "Large",
+  "traits": ["air", "dragon", "primal"],
+  "family": "dragon",
+  "edition": "remaster",
+  "alignment": null,
+  "attribution": "Archives of Nethys; source Draconic Codex pg. 118. Seeded for Warpath M3; not a full bestiary dump.",
+  "recallKnowledge": { "skill": "arcana", "dc": 27, "traditionHint": "Dragon" },
+  "perception": 22,
+  "ac": 30,
+  "hp": 175,
+  "saves": { "fortitude": 19, "reflex": 17, "will": 21 },
+  "speeds": { "land": 40, "fly": 140 },
+  "skills": {
+    "acrobatics": 20,
+    "athletics": 22,
+    "deception": 20,
+    "diplomacy": 20,
+    "intimidation": 20,
+    "nature": 18,
+    "stealth": 18,
+    "survival": 16
+  },
+  "immunities": ["electricity", "paralyzed", "sleep"],
+  "attacks": [
+    { "name": "jaws", "bonus": 23, "damage": "2d10+13 piercing plus 1d12 electricity", "traits": ["electricity", "magical", "reach 10 feet"] },
+    { "name": "claw", "bonus": 23, "damage": "2d8+13 slashing", "traits": ["agile", "magical"] },
+    { "name": "tail", "bonus": 21, "damage": "2d12+13 bludgeoning", "traits": ["magical", "reach 15 feet"] },
+    { "name": "horn", "bonus": 21, "damage": "1d12+13 piercing", "traits": ["deadly d8", "magical", "reach 10 feet"] }
+  ],
+  "abilities": [
+    "Mist Vision — Fog and mist don't impair a cloud dragon's vision.",
+    "Frightful Presence (aura) 90 feet, DC 26",
+    "Thundercloud Breath — 11d6 electricity in a 40-foot cone (DC 29 basic Reflex); recharge 1d4 rounds."
+  ],
+  "spells": ["gust of wind (at will, 1st)"],
+  "variants": {
+    "normal": { "available": true },
+    "weak": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." },
+    "elite": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." }
+  },
+  "baseSizeFt": 10,
+  "missingFields": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "warpath-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "bash scripts/test.sh",
+    "test:domain": "node --test test/domain.test.js test/geometry.test.js test/armies.domain.test.js test/phases.domain.test.js test/m5.domain.test.js test/units.domain.test.js",
+    "emulators": "bash scripts/emulators.sh",
+    "setup:firebase": "bash scripts/setup-firebase.sh",
+    "deploy": "npx firebase deploy --only firestore:rules,firestore:indexes,storage,functions",
+    "deploy:functions": "npx firebase deploy --only functions",
+    "deploy:firebase-hosting": "npx firebase deploy --only hosting",
+    "serve:site": "cd site && python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "firebase": "13.4.0",
+    "firebase-tools": "^14.26.0"
+  }
+}

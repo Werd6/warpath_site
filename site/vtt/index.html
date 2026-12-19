@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Table — Warpath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css?v=recovery4" />
+    <link rel="stylesheet" href="/css/scenario-modal.css?v=1" />
+    <link rel="stylesheet" href="/css/exploration.css?v=3" />
+    <script src="https://unpkg.com/konva@9.3.20/konva.min.js"></script>
+    <script src="/data/scenarios.js"></script>
+    <script src="/data/skill-actions.js"></script>
+    <script src="/data/injuries.js?v=2"></script>
+    <script src="/js/scenario-detail.js?v=1"></script>
+    <script src="/js/skill-actions-table.js"></script>
+  </head>
+  <body>
+    <!-- Pre-deployment: map-free phase UI -->
+    <div id="phase-shell" class="wrap wrap-wide">
+      <header class="site-header">
+        <a class="brand" href="/">WARPATH</a>
+        <input type="checkbox" id="nav-open" class="nav-open" />
+        <label for="nav-open" class="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="site-nav" class="site-nav">
+          <a href="/account/">Account</a>
+          <a href="/armies/">Armies</a>
+          <a href="/lobby/">Lobby</a>
+          <a href="/online/">Play Online</a>
+          <a href="/">Companion site</a>
+        </nav>
+      </header>
+      <main>
+        <h1>Table</h1>
+        <p class="status" id="status" role="status"></p>
+        <section class="card stack" id="summary">
+          <p>Loading room…</p>
+        </section>
+        <section class="card stack" id="phase-panel">
+          <p class="meta">Waiting for room state…</p>
+        </section>
+        <section class="card">
+          <h2>Committed events</h2>
+          <ul class="events" id="events"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Deployment+: Owlbear-style full-bleed map -->
+    <div id="rodeo-shell" class="rodeo" hidden>
+      <div id="battlefield" class="rodeo-map" aria-label="Battlefield"></div>
+
+      <header class="rodeo-top">
+        <a class="brand rodeo-brand" href="/">WARPATH</a>
+        <p class="rodeo-meta" id="rodeo-meta"></p>
+        <p class="status rodeo-status" id="rodeo-status" role="status"></p>
+        <nav class="rodeo-nav" id="rodeo-nav" aria-label="Table navigation"></nav>
+      </header>
+
+      <nav id="tool-rail" class="tool-rail" aria-label="Table tools"></nav>
+      <div id="tool-flyout" class="tool-flyout" hidden></div>
+
+      <div id="move-pad" class="move-pad" hidden aria-label="Move selected unit">
+        <button type="button" class="move-pad__btn" data-dir="up" data-key="ArrowUp" aria-label="Move up">▲</button>
+        <button type="button" class="move-pad__btn" data-dir="left" data-key="ArrowLeft" aria-label="Move left">◀</button>
+        <button type="button" class="move-pad__btn" data-dir="right" data-key="ArrowRight" aria-label="Move right">▶</button>
+        <button type="button" class="move-pad__btn" data-dir="down" data-key="ArrowDown" aria-label="Move down">▼</button>
+      </div>
+
+      <section class="rodeo-dock rodeo-phase-dock" id="rodeo-phase" hidden></section>
+      <aside id="activation-dock" class="activation-dock" hidden></aside>
+      <section class="rodeo-dock rodeo-tools-dock" id="rodeo-tools"></section>
+      <aside class="rodeo-unit-dock" id="unit-dock" hidden></aside>
+    </div>
+
+    <aside id="dice-tray" class="dice-tray" hidden></aside>
+
+    <aside id="notes-sheet" class="notes-sheet" hidden>
+      <header class="notes-sheet__head hud-drag-handle" title="Drag to move · double-click to reset">
+        <h3>Your notes</h3>
+        <p class="notes-sheet__hint">Private to you · saved across phases</p>
+        <button type="button" class="secondary notes-sheet__close" id="notes-sheet-close" hidden>
+          Hide
+        </button>
+      </header>
+      <textarea
+        id="notes-sheet-text"
+        class="notes-sheet__text"
+        maxlength="8000"
+        spellcheck="true"
+        placeholder="Scenario ideas, skill checks, reminders…"
+      ></textarea>
+      <p class="notes-sheet__status" id="notes-sheet-status" aria-live="polite"></p>
+    </aside>
+
+    <dialog class="site-modal site-modal-wide" id="scenario-rules-modal" aria-labelledby="scenario-rules-title">
+      <div class="site-modal-panel">
+        <header class="site-modal-header">
+          <div class="site-modal-heading">
+            <p class="eyebrow" id="scenario-rules-type"></p>
+            <h2 id="scenario-rules-title"></h2>
+            <p class="scenario-detail-location" id="scenario-rules-location"></p>
+          </div>
+          <button class="site-modal-close" type="button" data-close-scenario-modal aria-label="Close">
+            Close
+          </button>
+        </header>
+        <div class="site-modal-body scenario-detail-body" id="scenario-rules-body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/js/vtt.js?v=recovery4"></script>
+  </body>
+</html>

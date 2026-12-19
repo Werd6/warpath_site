@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "barons-last-road",
+      "name": "The Baron's Last Road",
+      "type": "Escort Ambush",
+      "mapImage": "/gallery/scenarios/barons-last-road.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "through-ash-and-thorn",
+      "name": "Through Ash and Thorn",
+      "type": "Breakthrough / Pursuit",
+      "mapImage": "/gallery/scenarios/through-ash-and-thorn.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "theft-of-sacred-fire",
+      "name": "The Theft of Sacred Fire",
+      "type": "Relic Theft / Base Raid",
+      "mapImage": "/gallery/scenarios/the-theft-of-sacred-fire.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "smoke-on-the-sellen",
+      "name": "Smoke on the Sellen",
+      "type": "Civilian Evacuation",
+      "mapImage": "/gallery/scenarios/smoke-on-the-sellen.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "stones-of-hollow-hill",
+      "name": "The Stones of Hollow Hill",
+      "type": "Sabotage / Hidden Objective",
+      "mapImage": "/gallery/scenarios/the-stones-of-hollow-hill.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "red-feast-of-seven-spears",
+      "name": "The Red Feast of Seven Spears",
+      "type": "Bloodbath / Attrition / Symmetrical",
+      "mapImage": "/gallery/scenarios/the-red-feast-of-seven-spears.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "devil-of-shudderwood",
+      "name": "The Devil of Shudderwood",
+      "type": "Predator Hunt / Battlefield Hazard",
+      "mapImage": "/gallery/scenarios/the-devil-of-shudderwood.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "bells-above-precipice-ward",
+      "name": "Bells Above Precipice Ward",
+      "type": "Vertical Control / Urban Dominance",
+      "mapImage": "/gallery/scenarios/bells-above-precipce-ward.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "spores-beneath-sekamina",
+      "name": "Spores Beneath Sekamina",
+      "type": "Covert Infiltration / Territory Sabotage",
+      "mapImage": "/gallery/scenarios/spores-beneath-sekamina.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "trial-at-widows-pass",
+      "name": "The Trial at Widow's Pass",
+      "type": "Champion Duel / Battlefield Control / Symmetrical",
+      "mapImage": "/gallery/scenarios/the-trial-at-widows-pass.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "sunken-crown-of-ptekhet",
+      "name": "The Sunken Crown of Ptekhet",
+      "type": "Territory Control / Positional Warfare",
+      "mapImage": "/gallery/scenarios/the-sunken-crown-of-ptekhet.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "before-the-red-collapse",
+      "name": "Before the Red Collapse",
+      "type": "Timed Extraction / Claustrophobic Escape",
+      "mapImage": "/gallery/scenarios/before-the-red-colapse.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "last-light-of-frostmire",
+      "name": "The Last Light of Frostmire",
+      "type": "Monster Siege / Last Stand",
+      "mapImage": "/gallery/scenarios/last-light-of-frostmire.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "blood-in-coinsquare",
+      "name": "Blood in Coinsquare",
+      "type": "Diplomatic Breakdown / Urban Assassination",
+      "mapImage": "/gallery/scenarios/blood-in-coinsquare.png",
+      "printedSize": "44\" × 30\""
+    },
+    {
+      "id": "four-seals-of-egorian",
+      "name": "The Four Seals of Egorian",
+      "type": "Urban Control / Street Offensive",
+      "mapImage": "/gallery/scenarios/the-four-seals-of-egorian.png",
+      "printedSize": "44\" × 30\""
+    }
+  ]
+}

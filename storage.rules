@@ -1,0 +1,28 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isPdf() {
+      return request.resource != null
+        && request.resource.contentType == "application/pdf"
+        && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    match /warleaderSheets/{ownerUid}/{warleaderId}.pdf {
+      allow read: if signedIn() && request.auth.uid == ownerUid;
+      allow write: if signedIn()
+        && request.auth.uid == ownerUid
+        && isPdf();
+      allow delete: if signedIn() && request.auth.uid == ownerUid;
+    }
+
+    match /gameSheets/{gameId}/{ownerUid}.pdf {
+      allow read: if signedIn()
+        && request.auth.uid in firestore.get(/databases/(default)/documents/games/$(gameId)).data.memberUids;
+      allow write: if false;
+    }
+  }
+}

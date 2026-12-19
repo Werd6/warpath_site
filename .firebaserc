@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "warpath-vtt-playtest",
+    "emulator": "demo-warpath",
+    "prod": "warpath-vtt-playtest"
+  }
+}

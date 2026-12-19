@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function inGame(data) {
+      return signedIn() && request.auth.uid in data.memberUids;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /games/{gameId} {
+      allow read: if inGame(resource.data);
+      allow write: if false;
+
+      match /events/{eventId} {
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/games/$(gameId)).data.memberUids;
+        allow write: if false;
+      }
+
+      match /commands/{commandId} {
+        allow read, write: if false;
+      }
+
+      match /privateRecruitment/{ownerUid} {
+        allow read: if signedIn()
+          && request.auth.uid == ownerUid
+          && request.auth.uid in get(/databases/$(database)/documents/games/$(gameId)).data.memberUids;
+        allow write: if false;
+      }
+
+      match /privateNotes/{ownerUid} {
+        allow read: if signedIn()
+          && request.auth.uid == ownerUid
+          && request.auth.uid in get(/databases/$(database)/documents/games/$(gameId)).data.memberUids;
+        allow create, update: if signedIn()
+          && request.auth.uid == ownerUid
+          && request.auth.uid in get(/databases/$(database)/documents/games/$(gameId)).data.memberUids
+          && request.resource.data.keys().hasOnly(["text", "updatedAt"])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 8000
+          && request.resource.data.updatedAt is timestamp;
+        allow delete: if false;
+      }
+
+      match /sharedWarleaders/{ownerUid} {
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/games/$(gameId)).data.memberUids;
+        allow write: if false;
+      }
+    }
+
+    match /invites/{code} {
+      allow read, write: if false;
+    }
+
+    match /rateLimits/{uid} {
+      allow read, write: if false;
+    }
+
+    match /armies/{armyId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /units/{unitId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /warleaders/{warleaderId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /warleaderExports/{exportId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /creatures/{creatureId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /meta/{docId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}

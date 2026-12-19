@@ -1,0 +1,35 @@
+{
+  "id": "aon-monster-seed-goblin-warrior",
+  "aonType": "monster",
+  "aonId": null,
+  "sourceUrl": null,
+  "name": "Goblin Warrior",
+  "level": -1,
+  "size": "Small",
+  "traits": ["goblin", "humanoid"],
+  "family": "goblin",
+  "edition": "remaster",
+  "alignment": null,
+  "attribution": "Warpath M3 seed fixture for theme filtering (Green Skinned clans / Dungeons of Dragons).",
+  "recallKnowledge": { "skill": "society", "dc": 13, "traditionHint": "Humanoid" },
+  "perception": 2,
+  "ac": 16,
+  "hp": 6,
+  "saves": { "fortitude": 4, "reflex": 8, "will": 2 },
+  "speeds": { "land": 25 },
+  "skills": { "acrobatics": 5, "athletics": 2, "nature": 1, "stealth": 5 },
+  "immunities": [],
+  "attacks": [
+    { "name": "dogslicer", "bonus": 6, "damage": "1d6 piercing", "traits": ["agile", "backstabber", "fatal d8"] },
+    { "name": "shortbow", "bonus": 6, "damage": "1d4 piercing", "traits": ["deadly d8", "range 60 feet"] }
+  ],
+  "abilities": ["Goblin Scuttle"],
+  "spells": [],
+  "variants": {
+    "normal": { "available": true },
+    "weak": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." },
+    "elite": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." }
+  },
+  "baseSizeFt": 5,
+  "missingFields": ["sourceUrl", "aonId"]
+}
