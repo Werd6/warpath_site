@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account — Warpath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css?v=leave1" />
+  </head>
+  <body>
+    <div class="wrap wrap-wide">
+      <header class="site-header">
+        <a class="brand" href="/">WARPATH</a>
+        <input type="checkbox" id="nav-open" class="nav-open" />
+        <label for="nav-open" class="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="site-nav" class="site-nav">
+          <a href="/account/" aria-current="page">Account</a>
+          <a href="/armies/">Armies</a>
+          <a href="/lobby/">Lobby</a>
+          <a href="/online/">Play Online</a>
+          <a href="/">Companion site</a>
+        </nav>
+      </header>
+      <main>
+        <h1>Account</h1>
+        <p class="status" id="status" role="status"></p>
+
+        <section class="card stack" id="signed-out">
+          <h2>Email</h2>
+          <form id="email-form" class="stack">
+            <label>Email <input id="email" name="email" type="email" autocomplete="username" required /></label>
+            <label>Password <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required /></label>
+            <div class="row">
+              <button type="submit">Sign in</button>
+              <button type="button" id="create-account" class="secondary">Create account</button>
+            </div>
+          </form>
+          <h2>Google</h2>
+          <p class="meta">Use the same Google account whenever you return so your armies stay attached.</p>
+          <button type="button" id="google" class="secondary">Continue with Google</button>
+        </section>
+
+        <section class="card stack hidden" id="needs-name">
+          <h2>Display name</h2>
+          <p class="meta">Other players in your room see this name. Optional avatar uses an https image URL.</p>
+          <form id="name-form" class="stack profile-form">
+            <div class="profile-form__layout">
+              <div class="profile-avatar" id="name-avatar-preview" aria-label="Avatar preview"></div>
+              <div class="stack profile-form__fields">
+                <label>Name <input id="display-name" name="displayName" maxlength="32" required /></label>
+                <label>Avatar URL <input id="avatar-url" name="avatarUrl" type="url" placeholder="https://…" autocomplete="off" /></label>
+                <button type="submit">Save profile</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="stack hidden" id="signed-in">
+          <section class="card stack">
+            <div class="profile-form__layout">
+              <div class="profile-avatar" id="current-avatar" aria-label="Your avatar"></div>
+              <div class="stack">
+                <p class="profile-greeting">Signed in as <strong id="current-name"></strong>.</p>
+                <div class="row">
+                  <a class="button" id="continue" href="/lobby/">Continue to lobby</a>
+                  <a class="button secondary" href="/armies/">Armies</a>
+                  <button type="button" id="sign-out" class="secondary">Sign out</button>
+                </div>
+              </div>
+            </div>
+            <details class="profile-edit">
+              <summary>Edit name &amp; avatar</summary>
+              <form id="profile-form" class="stack profile-form">
+                <div class="profile-form__layout">
+                  <div class="profile-avatar" id="profile-avatar-preview" aria-label="Avatar preview"></div>
+                  <div class="stack profile-form__fields">
+                    <label>Name <input name="displayName" maxlength="32" required /></label>
+                    <label>Avatar URL <input name="avatarUrl" type="url" placeholder="https://…" autocomplete="off" /></label>
+                    <button type="submit" class="secondary">Save profile</button>
+                  </div>
+                </div>
+              </form>
+            </details>
+          </section>
+
+          <section class="card stack">
+            <h2>Current games</h2>
+            <div id="current-games" class="meta">Loading…</div>
+          </section>
+
+          <section class="card stack">
+            <h2>Warleaders</h2>
+            <div id="warleaders" class="meta">Loading…</div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/js/account.js?v=leave1"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "predeploy": ["bash scripts/sync-function-fixtures.sh"]
+  },
+  "hosting": {
+    "public": "site",
+    "ignore": ["firebase.json", "vercel.json", "README.txt", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/maps/scenarios/:file", "destination": "/gallery/scenarios/:file", "type": 301 },
+      { "source": "/maps/:file", "destination": "/gallery/scenarios/:file", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      }
+    ]
+  },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 9099 },
+    "functions": { "host": "127.0.0.1", "port": 5001 },
+    "firestore": { "host": "127.0.0.1", "port": 8088 },
+    "storage": { "host": "127.0.0.1", "port": 9199 },
+    "hosting": { "host": "127.0.0.1", "port": 5050 },
+    "ui": { "enabled": true, "host": "127.0.0.1", "port": 4000 },
+    "singleProjectMode": true
+  }
+}

@@ -6,3 +6,15 @@ Thumbs.db
 # Dev-only — not served by the site
 paper_standees_prototype/
 partials/
+
+# Node / Firebase
+node_modules
+functions/node_modules
+.firebase/
+.emulator-data/
+.vercel/
+.env
+.env.*
+!.env.example
+.secret
+serviceAccount*.json

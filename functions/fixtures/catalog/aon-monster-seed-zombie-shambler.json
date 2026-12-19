@@ -1,0 +1,32 @@
+{
+  "id": "aon-monster-seed-zombie-shambler",
+  "aonType": "monster",
+  "aonId": null,
+  "sourceUrl": null,
+  "name": "Zombie Shambler",
+  "level": -1,
+  "size": "Medium",
+  "traits": ["mindless", "undead", "zombie"],
+  "family": "zombie",
+  "edition": "remaster",
+  "alignment": null,
+  "attribution": "Warpath M3 seed fixture for theme filtering (The Restless Dead).",
+  "recallKnowledge": { "skill": "religion", "dc": 13, "traditionHint": "Undead" },
+  "perception": 0,
+  "ac": 12,
+  "hp": 20,
+  "saves": { "fortitude": 6, "reflex": 0, "will": 2 },
+  "speeds": { "land": 25 },
+  "skills": {},
+  "immunities": ["death effects", "disease", "mental", "poison", "unconscious"],
+  "attacks": [{ "name": "fist", "bonus": 7, "damage": "1d6+3 bludgeoning plus Grab", "traits": [] }],
+  "abilities": ["Slow"],
+  "spells": [],
+  "variants": {
+    "normal": { "available": true },
+    "weak": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." },
+    "elite": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." }
+  },
+  "baseSizeFt": 5,
+  "missingFields": ["sourceUrl", "aonId"]
+}

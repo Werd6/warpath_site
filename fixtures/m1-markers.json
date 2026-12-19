@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "phase": "lobby",
+  "status": "open",
+  "round": 0,
+  "map": {
+    "id": "barons-last-road",
+    "name": "The Baron's Last Road",
+    "mapImage": "/gallery/scenarios/barons-last-road.png",
+    "printedSize": "44\" × 30\"",
+    "widthFt": null,
+    "heightFt": null
+  },
+  "markers": {
+    "0": {
+      "xFt": 40,
+      "yFt": 75,
+      "label": "Fixture marker A",
+      "hp": 20,
+      "tempHp": 0,
+      "conditions": [],
+      "activated": false,
+      "baseSizeFt": 5
+    },
+    "1": {
+      "xFt": 180,
+      "yFt": 75,
+      "label": "Fixture marker B",
+      "hp": 20,
+      "tempHp": 0,
+      "conditions": [],
+      "activated": false,
+      "baseSizeFt": 5
+    }
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Play Online | Warpath</title>
+    <meta
+      name="description"
+      content="Play Warpath online: save armies, join a private room, run exploration and secret recruitment, then fight on the shared battlefield."
+    />
+    <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css?v=22" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Warpath home">
+          <img
+            class="brand-logo"
+            src="/assets/brand/warpath-logo-white-bg.png"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/rules/">Rules</a>
+          <a href="/build/">Build Squad</a>
+          <a href="/play/">Play Game</a>
+          <a href="/online/" aria-current="page">Play Online</a>
+          <a href="/scenarios/">Scenarios</a>
+          <a href="/coop/">Co-op Campaigns</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/tools/">Tools</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <div class="page-hero">
+        <p class="breadcrumb"><a href="/">Home</a> / Play Online</p>
+        <p class="eyebrow">Virtual tabletop</p>
+        <h1>Play Online</h1>
+        <p class="page-hero-text">
+          Save your armies, invite an opponent to a private room, and play a full Warpath battle
+          in the browser: exploration, secret recruitment, deployment, combat, and recovery.
+        </p>
+        <div class="page-hero-actions">
+          <a class="button button-primary" href="/account/">Sign in</a>
+          <a class="button button-secondary" href="/armies/">My Armies</a>
+          <a class="button button-ghost" href="/lobby/">Lobby</a>
+        </div>
+      </div>
+
+      <main class="about-page">
+        <section class="about-section about-status" aria-labelledby="online-status-title">
+          <div class="callout">
+            <h4 id="online-status-title">Early playtest</h4>
+            <p>
+              The online table is new. Expect rough edges, and refresh the page if something looks
+              stuck. Your armies and rooms are saved to your account.
+            </p>
+          </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="online-how-title">
+          <h2 id="online-how-title">How it works</h2>
+          <ol>
+            <li>
+              <strong>Sign in</strong> with Google or email on the
+              <a class="inline-link" href="/account/">Account</a> page.
+            </li>
+            <li>
+              <strong>Build an army</strong> on <a class="inline-link" href="/armies/">Armies</a>:
+              pick a level, roll a theme and warleader class, import your Pathbuilder warleader, and
+              add roster units with statblock links and art.
+            </li>
+            <li>
+              <strong>Open a room</strong> in the <a class="inline-link" href="/lobby/">Lobby</a>
+              and share the invite code. Both players pick a ready army of the same level.
+            </li>
+            <li>
+              <strong>Play the game</strong>: exploration and scenario choice, secret recruitment,
+              deployment, then combat on the shared map with dice, notes, and unit cards.
+            </li>
+            <li>
+              <strong>Recover</strong>: mark casualties and roll injuries. The host commits once,
+              and injury notes and deceased units are saved back to each army.
+            </li>
+          </ol>
+        </section>
+
+        <section class="about-section" aria-labelledby="online-ref-title">
+          <h2 id="online-ref-title">Rules reference</h2>
+          <p>
+            The online table automates setup and bookkeeping, but you still make the rules calls.
+            Keep the <a class="inline-link" href="/rules/">Rules</a> and
+            <a class="inline-link" href="/scenarios/">Scenarios</a> pages handy during play.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer"><p>Warpath companion site.</p></footer>
+
+      <aside class="developer-banner" aria-label="Site developer">
+        <div class="developer-banner-inner">
+          <span class="developer-banner-label">Developed by</span>
+          <span class="developer-banner-sep" aria-hidden="true">·</span>
+          <a
+            class="developer-banner-link"
+            href="https://bespokeit.llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Bespoke IT LLC</a>
+        </div>
+      </aside>
+    </div>
+    <script src="/nav.js"></script>
+  </body>
+</html>

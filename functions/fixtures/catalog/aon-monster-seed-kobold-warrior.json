@@ -1,0 +1,35 @@
+{
+  "id": "aon-monster-seed-kobold-warrior",
+  "aonType": "monster",
+  "aonId": null,
+  "sourceUrl": null,
+  "name": "Kobold Warrior",
+  "level": -1,
+  "size": "Small",
+  "traits": ["humanoid", "kobold"],
+  "family": "kobold",
+  "edition": "remaster",
+  "alignment": null,
+  "attribution": "Warpath M3 seed fixture for theme filtering (Draconic Vanguard).",
+  "recallKnowledge": { "skill": "society", "dc": 13, "traditionHint": "Humanoid" },
+  "perception": 3,
+  "ac": 16,
+  "hp": 8,
+  "saves": { "fortitude": 4, "reflex": 8, "will": 3 },
+  "speeds": { "land": 25 },
+  "skills": { "acrobatics": 5, "crafting": 2, "stealth": 7 },
+  "immunities": [],
+  "attacks": [
+    { "name": "spear", "bonus": 6, "damage": "1d6 piercing", "traits": ["thrown 20 feet"] },
+    { "name": "crossbow", "bonus": 6, "damage": "1d8 piercing", "traits": ["range 120 feet", "reload 1"] }
+  ],
+  "abilities": ["Hurried Retreat"],
+  "spells": [],
+  "variants": {
+    "normal": { "available": true },
+    "weak": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." },
+    "elite": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." }
+  },
+  "baseSizeFt": 5,
+  "missingFields": ["sourceUrl", "aonId"]
+}

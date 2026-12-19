@@ -1,0 +1,32 @@
+{
+  "id": "aon-monster-seed-wolf",
+  "aonType": "monster",
+  "aonId": null,
+  "sourceUrl": null,
+  "name": "Wolf",
+  "level": 1,
+  "size": "Medium",
+  "traits": ["animal", "beast"],
+  "family": "wolf",
+  "edition": "remaster",
+  "alignment": null,
+  "attribution": "Warpath M3 seed fixture for theme filtering (The Hunt).",
+  "recallKnowledge": { "skill": "nature", "dc": 15, "traditionHint": "Animal" },
+  "perception": 7,
+  "ac": 16,
+  "hp": 24,
+  "saves": { "fortitude": 8, "reflex": 9, "will": 5 },
+  "speeds": { "land": 35 },
+  "skills": { "athletics": 7, "stealth": 7, "survival": 5 },
+  "immunities": [],
+  "attacks": [{ "name": "jaws", "bonus": 8, "damage": "1d8+3 piercing plus Knockdown", "traits": [] }],
+  "abilities": ["Pack Attack"],
+  "spells": [],
+  "variants": {
+    "normal": { "available": true },
+    "weak": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." },
+    "elite": { "available": false, "reason": "Weak/elite adjustment rules not finalized for M3." }
+  },
+  "baseSizeFt": 5,
+  "missingFields": ["sourceUrl", "aonId"]
+}

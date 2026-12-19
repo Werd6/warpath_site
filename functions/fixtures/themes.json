@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    { "id": "woodland-protectorate", "roll": 1, "name": "Woodland Protectorate", "details": "Animal, Good Fey, Wood trait creatures", "eligibilityMode": "predicates", "allowTraits": ["animal", "fey", "wood"], "allowFamilies": [], "denyTraits": [], "notes": "Good Fey is prose; trait filter uses fey + wood + animal." },
+    { "id": "the-hunt", "roll": 2, "name": "The Hunt", "details": "Beasts, Gnolls, Hobgoblins", "eligibilityMode": "predicates", "allowTraits": ["beast"], "allowFamilies": ["gnoll", "hobgoblin"], "denyTraits": [] },
+    { "id": "under-contract", "roll": 3, "name": "Under Contract", "details": "Shaddow, Fiends, Druegar", "eligibilityMode": "predicates", "allowTraits": ["shadow", "fiend"], "allowFamilies": ["duergar"], "denyTraits": [] },
+    { "id": "draconic-vanguard", "roll": 4, "name": "Draconic Vanguard", "details": "Dragon/Drake, Kobolds", "eligibilityMode": "predicates", "allowTraits": ["dragon"], "allowFamilies": ["kobold", "drake"], "denyTraits": [] },
+    { "id": "primal-wellspring", "roll": 5, "name": "Primal Wellspring", "details": "All sharing a random one of the elemental traits (roll 1d6, Fire, Water, Air, Earth, Wood, Metal)", "eligibilityMode": "manual", "allowTraits": [], "allowFamilies": [], "denyTraits": [] },
+    { "id": "the-restless-dead", "roll": 6, "name": "The Restless Dead", "details": "Undead, Necromancers", "eligibilityMode": "predicates", "allowTraits": ["undead"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "heavens-crusade", "roll": 7, "name": "Heaven's Crusade", "details": "Celestial, Good humanoids", "eligibilityMode": "manual", "allowTraits": ["celestial"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "infernal-allegiance", "roll": 8, "name": "Infernal Allegiance", "details": "Fiend, evil humanoids", "eligibilityMode": "manual", "allowTraits": ["fiend"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "primal-convergence", "roll": 9, "name": "Primal Convergence", "details": "Elemental (at least 4 different kinds of elemental)", "eligibilityMode": "manual", "allowTraits": ["elemental"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "the-hive", "roll": 10, "name": "The Hive", "details": "Animal (bugs), Swarms (of bugs), Beasts, Humanoids (that are buggy in vibe), Basically anything that gives bug vibes. Use nature for recruiting all of them, or lore bugs", "eligibilityMode": "manual", "allowTraits": ["swarm", "animal", "beast"], "allowFamilies": [], "denyTraits": [], "recruitSkillOverride": "nature" },
+    { "id": "whispers-beyond", "roll": 11, "name": "Whispers Beyond", "details": "Aberrations, Cultists", "eligibilityMode": "predicates", "allowTraits": ["aberration"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "the-veiled-court", "roll": 12, "name": "The Veiled Court", "details": "Hags, Ethereal, Dream, Air elementals", "eligibilityMode": "predicates", "allowTraits": ["hag", "ethereal", "dream", "air", "elemental"], "allowFamilies": ["hag"], "denyTraits": [] },
+    { "id": "cave-crawlers", "roll": 13, "name": "Cave crawlers", "details": "Ooze, Bats, Spiders, Drow", "eligibilityMode": "predicates", "allowTraits": ["ooze"], "allowFamilies": ["bat", "spider", "drow"], "denyTraits": [] },
+    { "id": "the-old-ways", "roll": 14, "name": "The Old Ways", "details": "Fey, Proteans, Plants", "eligibilityMode": "predicates", "allowTraits": ["fey", "protean", "plant"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "the-swamp", "roll": 15, "name": "The Swamp", "details": "Fungus, Trolls, Giants, Water Elementals, Bogards", "eligibilityMode": "predicates", "allowTraits": ["fungus", "giant", "water", "elemental"], "allowFamilies": ["troll", "boggard"], "denyTraits": [] },
+    { "id": "dungeons-of-dragons", "roll": 16, "name": "Dungeons of Dragons", "details": "Oozes, Dragons, Goblins, Constructs, Skeletons (use only legacy versions for all of them if possible)", "eligibilityMode": "manual", "allowTraits": ["ooze", "dragon", "construct"], "allowFamilies": ["goblin", "skeleton"], "denyTraits": [] },
+    { "id": "walking-forge", "roll": 17, "name": "Walking Forge", "details": "Metal Elementals, Constructs, Fire Elementals, Dwarves", "eligibilityMode": "predicates", "allowTraits": ["metal", "construct", "fire", "elemental"], "allowFamilies": ["dwarf"], "denyTraits": [] },
+    { "id": "military-discipline", "roll": 18, "name": "Military Discipline", "details": "Humanoid (military) (all same heritage), Trained Animals for that heritage/That heritages obvious allies (Drow get driders, Humans can use horses, Goblins get goblin dogs)", "eligibilityMode": "manual", "allowTraits": ["humanoid", "animal"], "allowFamilies": [], "denyTraits": [] },
+    { "id": "cosmic-clockwork", "roll": 19, "name": "Cosmic Clockwork", "details": "Constructs, Arbiters, Aeons, Psychopomps", "eligibilityMode": "predicates", "allowTraits": ["construct", "aeon", "psychopomp"], "allowFamilies": ["arbiter"], "denyTraits": [] },
+    { "id": "green-skinned-clans", "roll": 20, "name": "Green Skinned clans", "details": "Goblins, Orks, Trolls, their animal Friends", "eligibilityMode": "predicates", "allowTraits": ["animal"], "allowFamilies": ["goblin", "orc", "troll"], "denyTraits": [] }
+  ],
+  "classes": [
+    { "id": "barbarian", "roll": 1, "name": "Barbarian" },
+    { "id": "bard", "roll": 2, "name": "Bard" },
+    { "id": "champion", "roll": 3, "name": "Champion" },
+    { "id": "cleric", "roll": 4, "name": "Cleric" },
+    { "id": "druid", "roll": 5, "name": "Druid" },
+    { "id": "fighter", "roll": 6, "name": "Fighter" },
+    { "id": "monk", "roll": 7, "name": "Monk" },
+    { "id": "ranger", "roll": 8, "name": "Ranger" },
+    { "id": "rogue", "roll": 9, "name": "Rogue" },
+    { "id": "sorcerer", "roll": 10, "name": "Sorcerer" },
+    { "id": "wizard", "roll": 11, "name": "Wizard" },
+    { "id": "alchemist-questionable", "roll": 12, "name": "Alchemist?" }
+  ]
+}

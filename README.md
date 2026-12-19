@@ -1,54 +1,68 @@
-# Warpath Companion Site
+# Warpath
 
-Static HTML/CSS/JS companion site for the tabletop game **Warpath**.
+Companion site and online virtual tabletop for **Warpath**, an unofficial Pathfinder 2e narrative skirmish wargame. Live at [warpathplaytest.com](https://www.warpathplaytest.com/).
 
-## What’s included
+This repo holds two deployables:
 
-- **Rules** (`/rules/`)
-- **Build Squad** (`/build/`)
-- **Play Game** tools (`/play/`)
-- **PVP Scenarios** library + modal details (`/scenarios/`)
-- **Co-op Campaigns** (Campaign 1: *The Orcs*) (`/coop/`)
-- **Gallery** (maps + art) (`/gallery/`)
-- **Paper standee generator** (`/tools/`)
+| Part | Folder | Hosted on | Deploys |
+|---|---|---|---|
+| Static site (companion pages + VTT pages) | `site/` | Vercel (Root Directory = `site`) | automatically on `git push` |
+| Backend (Auth, Firestore, Functions, Storage) | repo root | Firebase project `warpath-vtt-playtest` | `npm run deploy` |
 
-## Run locally
+The VTT pages are plain static files that talk to Firebase from the browser, so Vercel only serves files. All trusted game logic runs in Cloud Functions.
 
-From the project root:
+## Site routes
+
+Companion pages: `/`, `/rules/`, `/build/`, `/play/`, `/scenarios/`, `/coop/`, `/gallery/`, `/tools/`, `/about/`.
+
+Online play: `/online/` (entry page), `/account/`, `/armies/`, `/armies/new/`, `/lobby/`, `/vtt/?game=…`, `/warleaders/`.
+
+Scenario maps live once in `site/gallery/scenarios/` and are shared by the gallery, scenario modals and the VTT battlefield. Old `/maps/...` URLs redirect there (see `site/vercel.json` and `firebase.json`).
+
+## Layout
+
+- `site/` — everything that is served
+  - `index.html`, `styles.css`, `nav.js` and the companion page folders
+  - `online/`, `account/`, `armies/`, `lobby/`, `vtt/`, `warleaders/` — VTT pages
+  - `css/app.css` etc. — VTT styles; `js/` — shared and VTT scripts
+  - `data/` — shared scenario, skill action and injury tables
+  - `js/firebase-config.js` — public Firebase web config (not a secret)
+  - `vercel.json` — trailing slashes, `/maps` redirects, cache headers
+- `functions/` — Cloud Functions (phases, armies, recovery)
+- `fixtures/` — rules data used by Functions (synced into `functions/fixtures` on deploy)
+- `firestore.rules`, `storage.rules`, `firestore.indexes.json`, `firebase.json`
+- `test/` — domain and emulator acceptance tests
+- `docs/` — implementation notes and open rules decisions; `WARPATH_PRD.md` — product spec
+
+## Local preview
+
+Static only (companion pages; VTT pages use the production Firebase project):
 
 ```bash
-python3 -m http.server 8080
+npm run serve:site   # http://localhost:8080
 ```
 
-Then open:
+Full local stack against the emulator (`demo-warpath`, needs Node 22+ and JDK 21):
 
-- `http://localhost:8080/`
+```bash
+npm install
+npm install --prefix functions
+npm run emulators    # site at http://127.0.0.1:5050, emulator UI at :4000
+```
 
-## Repository layout
+Append `?emulator` to a localhost URL to force the emulator when a production config is present.
 
-- `index.html` – landing page
-- `styles.css` – site styles
-- `nav.js` – shared navigation
-- `data/` – scenario/campaign data
-- `js/` – shared page scripts
-- `gallery/` – gallery page + image assets
-- `assets/` – brand + PDFs
-- `coop/`, `scenarios/`, `rules/`, `build/`, `play/`, `tools/`, `about/` – page folders
+## Test
 
-## GitHub Pages (important)
+```bash
+npm run test:domain  # fast unit tests
+npm test             # unit tests + emulator acceptance tests
+```
 
-This site uses **root-absolute** URLs (for example, `/styles.css`, `/play/`, etc.).
+## Deploy
 
-- Works as-is on `http://localhost:8080/`
-- Works best when hosted at the **domain root**
-- If you host as a **project** on GitHub Pages (for example `https://<user>.github.io/warpath_site/`),
-  you may need to update paths (or add a base-path strategy) if anything 404s.
+- **Site:** push to `main`. Vercel builds nothing and serves `site/` as-is. Bump the `?v=` query on a changed script or stylesheet if a browser cache seems stale.
+- **Backend:** `npx firebase login` once, then `npm run deploy` (rules, indexes, storage, functions).
+- **Firebase Auth → Authorized domains** must include `warpathplaytest.com` and `www.warpathplaytest.com` for sign-in to work on the live site.
 
-## Enemy import for Pathfinder Dashboard
-
-For the Orc campaign, the import JSON lives at:
-
-- `coop/orcs/enemies.txt`
-
-The campaign page includes a button that copies this file to your clipboard for pasting into
-Pathfinder Dashboard.
+`npm run deploy:firebase-hosting` still publishes `site/` to `warpath-vtt-playtest.web.app` as a fallback host.

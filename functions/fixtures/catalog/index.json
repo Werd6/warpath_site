@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "m3-seed-1",
+  "creatures": [
+    "aon-monster-4123.json",
+    "aon-monster-seed-wolf.json",
+    "aon-monster-seed-goblin-warrior.json",
+    "aon-monster-seed-zombie-shambler.json",
+    "aon-monster-seed-kobold-warrior.json",
+    "aon-monster-seed-air-elemental.json"
+  ]
+}

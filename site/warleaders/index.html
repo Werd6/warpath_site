@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warleader — Warpath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css?v=mobile1" />
+    <link rel="stylesheet" href="/css/warleader-sheet.css?v=mobile1" />
+    <script src="/js/warleader-sheet.js?v=4"></script>
+  </head>
+  <body class="wl-page" id="wl-page">
+    <div class="wl-shell">
+      <header class="wl-topnav">
+        <a class="brand" href="/">WARPATH</a>
+        <input type="checkbox" id="wl-nav-open" class="nav-open" />
+        <label for="wl-nav-open" class="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="wl-site-nav" class="site-nav">
+          <a href="/account/">Account</a>
+          <a href="/armies/">Armies</a>
+          <a href="/lobby/">Lobby</a>
+          <a href="/online/">Play Online</a>
+          <a href="/">Companion site</a>
+        </nav>
+      </header>
+      <p class="wl-status" id="status" role="status">Loading warleader…</p>
+      <div id="sheet-root"></div>
+    </div>
+    <script type="module" src="/js/warleader-page.js?v=3"></script>
+  </body>
+</html>

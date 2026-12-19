@@ -1,0 +1,7 @@
+{
+  "id": "barons-last-road",
+  "name": "The Baron's Last Road",
+  "mapImage": "/gallery/scenarios/barons-last-road.png",
+  "printedSize": "44\" × 30\"",
+  "note": "Printed size is a label only. Host sets widthFt and heightFt with setMapCalibration. Do not infer feet from inches."
+}
