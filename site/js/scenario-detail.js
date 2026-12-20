@@ -498,7 +498,7 @@ window.WarpathScenarioDetail = window.WarpathScenarioDetail || {};
     }
 
     if (options.showPlayLink) {
-      links.push(`<a class="button button-ghost" href="/play/">Go to Play Game</a>`);
+      links.push(`<a class="button button-ghost" href="/online/">Play Online</a>`);
     }
 
     if (!links.length) return "";

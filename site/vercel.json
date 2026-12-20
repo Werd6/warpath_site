@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/play/",
+      "destination": "/online/",
+      "permanent": true
+    },
+    {
       "source": "/maps/scenarios/:file",
       "destination": "/gallery/scenarios/:file",
       "permanent": true

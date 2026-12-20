@@ -14,6 +14,8 @@
     "public": "site",
     "ignore": ["firebase.json", "vercel.json", "README.txt", "**/.*", "**/node_modules/**"],
     "redirects": [
+      { "source": "/play", "destination": "/online/", "type": 301 },
+      { "source": "/play/", "destination": "/online/", "type": 301 },
       { "source": "/maps/scenarios/:file", "destination": "/gallery/scenarios/:file", "type": 301 },
       { "source": "/maps/:file", "destination": "/gallery/scenarios/:file", "type": 301 }
     ],
