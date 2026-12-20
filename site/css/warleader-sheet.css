@@ -81,6 +81,9 @@
 }
 
 .wl-topnav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--wl-display);
   letter-spacing: 0.12em;
   text-decoration: none;
