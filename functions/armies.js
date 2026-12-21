@@ -113,8 +113,6 @@ function buildPdfOnlyNormalized({ name, className, level }) {
     reflexProf: null,
     willProf: null,
     skillProficiencies: {},
-    skills: {},
-    missingSkillModifiers: true,
     weapons: [],
     armor: [],
     feats: [],
@@ -717,9 +715,6 @@ function normalizePathbuilderBuild(raw) {
       survival: proficiencies.survival ?? null,
       thievery: proficiencies.thievery ?? null,
     },
-    // Pathbuilder exports proficiency ranks, not full modifiers. Never invent modifiers.
-    skills: {},
-    missingSkillModifiers: true,
     weapons: weapons.map((weapon) => ({
       name: weapon.name ?? null,
       attack: weapon.attack ?? null,
@@ -772,8 +767,6 @@ function applyManualOverrides(normalized, overrides) {
     "reflexProf",
     "willProf",
     "weaponsNote",
-    "skillsNote",
-    "skillModifiers",
   ]);
   const applied = { ...(next.manualOverrides || {}) };
   for (const [key, value] of Object.entries(overrides)) {
@@ -782,27 +775,6 @@ function applyManualOverrides(normalized, overrides) {
     }
     if (value == null || value === "") {
       delete applied[key];
-      continue;
-    }
-    if (key === "skillModifiers") {
-      if (!value || typeof value !== "object" || Array.isArray(value)) {
-        throw new DomainError("invalid-argument", "skillModifiers must be an object of skill → integer.");
-      }
-      const skills = { ...(next.skills || {}) };
-      for (const [skill, mod] of Object.entries(value)) {
-        const skillKey = String(skill).toLowerCase();
-        if (mod === "" || mod == null) {
-          delete skills[skillKey];
-          continue;
-        }
-        if (!Number.isInteger(mod)) {
-          throw new DomainError("invalid-argument", `Skill modifier for ${skillKey} must be an integer.`);
-        }
-        skills[skillKey] = { modifier: mod };
-      }
-      next.skills = skills;
-      applied.skillModifiers = skills;
-      next.missingSkillModifiers = Object.keys(skills).length === 0;
       continue;
     }
     if (["ac", "hp", "speed", "perceptionProf", "fortitudeProf", "reflexProf", "willProf"].includes(key)) {

@@ -839,7 +839,6 @@ function renderWarleaderSummary(army, wlData) {
   if (wlData.notes) body.append(el("p", { className: "ab-wl__notes", textContent: wlData.notes }));
 
   const warnings = [];
-  if (stats.missingSkillModifiers) warnings.push("Skill modifiers are missing, so recruitment checks can't run. Add them under Manage warleader → Tune stats.");
   if (missing.has("weapons") && !weapons.length) warnings.push("Weapons didn't import. Add a weapons note under Manage warleader → Tune stats.");
   if (stats.stubbed) warnings.push(stats.stubNote || "This is a stub import.");
   for (const w of warnings) body.append(el("p", { className: "ab-callout", textContent: w }));
@@ -909,31 +908,18 @@ function openWarleaderManager(army, wlData) {
 
   const manualForm = el("form", { className: "form-grid" });
   const overrides = stats.manualOverrides || {};
-  const skillKeys = ["nature", "society", "deception", "diplomacy", "intimidation", "survival"];
   manualForm.append(
     field("Weapons note", "weaponsNote", overrides.weaponsNote || "", { className: "span-2" }),
-    field("Skills note", "skillsNote", overrides.skillsNote || "", { className: "span-2" }),
     field("AC override", "ac", overrides.ac ?? "", { type: "number", step: "1" })
   );
-  for (const skill of skillKeys) {
-    manualForm.append(
-      field(skill[0].toUpperCase() + skill.slice(1), skill, stats.skills?.[skill]?.modifier ?? "", { type: "number", step: "1" })
-    );
-  }
   manualForm.append(el("div", { className: "ab-modal__actions span-2" }, [el("button", { type: "submit", textContent: "Save stats" })]));
   manualForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(manualForm);
     const next = {
       weaponsNote: String(data.get("weaponsNote") || "").trim(),
-      skillsNote: String(data.get("skillsNote") || "").trim(),
       ac: data.get("ac") === "" || data.get("ac") == null ? "" : Number(data.get("ac")),
-      skillModifiers: {},
     };
-    for (const skill of skillKeys) {
-      const value = data.get(skill);
-      if (value !== "" && value != null) next.skillModifiers[skill] = Number(value);
-    }
     notify("Saving stats…");
     try {
       await call("updateWarleaderManual", { warleaderId: army.warleaderId, manualOverrides: next });
@@ -943,7 +929,7 @@ function openWarleaderManager(army, wlData) {
       notify(friendlyError(error), "error");
     }
   });
-  wrap.append(manageSection("Tune stats", "Fill anything the import missed. Skill modifiers power recruitment checks.", [manualForm]));
+  wrap.append(manageSection("Tune stats", "Fill in anything the import missed.", [manualForm]));
 
   wrap.append(
     manageSection("Character PDF", null, [renderPdfAttach(army, army.warleaderId, { hasPdf: Boolean(wlData.sheetPdfPath) })])
