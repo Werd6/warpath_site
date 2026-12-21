@@ -10,7 +10,7 @@ import {
   setDoc,
   where,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { createBattlefield } from "./battlefield.js?v=webp1";
+import { createBattlefield } from "./battlefield.js?v=hud1";
 import { auth, call, db, friendlyError, setStatus, watchUser } from "./client.js";
 import { isCalibrated, isOnDeploymentTray } from "./geometry.js";
 import { enableHudDrag } from "./hud-drag.js?v=3";
@@ -1317,6 +1317,101 @@ function renderUnitDock(game, member, { force = false } = {}) {
     sheet.append(link);
     details.append(sheet);
   }
+
+  const unitRec = (game.warbands?.[marker.seat]?.units || []).find(
+    (u) => u.unitId === marker.unitId
+  );
+  const maxHp = Number(marker.maxHp) || Number(unitRec?.hp) || null;
+
+  const quickHp = document.createElement("div");
+  quickHp.className = "unit-dock-quick-hp";
+  const applyHpDelta = (delta) => {
+    let nextHp = Number(marker.hp) || 0;
+    let nextTemp = Number(marker.tempHp) || 0;
+    if (delta < 0) {
+      let dmg = -delta;
+      const absorbed = Math.min(nextTemp, dmg);
+      nextTemp -= absorbed;
+      dmg -= absorbed;
+      nextHp -= dmg;
+    } else {
+      nextHp += delta;
+    }
+    return send("setVitals", {
+      markerId,
+      seat: marker.seat || member.seat,
+      hp: nextHp,
+      tempHp: nextTemp,
+      conditions: marker.conditions || [],
+    });
+  };
+  for (const [label, delta, cls] of [
+    ["−10", -10, "is-dmg"],
+    ["−5", -5, "is-dmg"],
+    ["−1", -1, "is-dmg"],
+    ["+1", 1, "is-heal"],
+    ["+5", 5, "is-heal"],
+  ]) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `secondary unit-dock-hp-btn ${cls}`;
+    btn.textContent = label;
+    btn.addEventListener("click", () => applyHpDelta(delta));
+    quickHp.append(btn);
+  }
+  if (maxHp && maxHp > 0) {
+    const fullBtn = document.createElement("button");
+    fullBtn.type = "button";
+    fullBtn.className = "secondary unit-dock-hp-btn is-heal";
+    fullBtn.textContent = "Full";
+    fullBtn.title = `Restore to ${maxHp} HP`;
+    fullBtn.addEventListener("click", () =>
+      send("setVitals", {
+        markerId,
+        seat: marker.seat || member.seat,
+        hp: maxHp,
+        tempHp: Number(marker.tempHp) || 0,
+        conditions: marker.conditions || [],
+      })
+    );
+    quickHp.append(fullBtn);
+  }
+  details.append(quickHp);
+
+  const COMMON_CONDITIONS = [
+    "Prone",
+    "Off-Guard",
+    "Frightened 1",
+    "Sickened 1",
+    "Slowed 1",
+    "Stunned 1",
+    "Dying 1",
+    "Grabbed",
+  ];
+  const condPicker = document.createElement("div");
+  condPicker.className = "unit-dock-conds";
+  const currentConds = Array.isArray(marker.conditions) ? marker.conditions : [];
+  for (const cond of COMMON_CONDITIONS) {
+    const active = currentConds.some((c) => c.toLowerCase() === cond.toLowerCase());
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = `unit-dock-cond-chip${active ? " is-active" : ""}`;
+    chip.textContent = cond;
+    chip.addEventListener("click", () => {
+      const nextConds = active
+        ? currentConds.filter((c) => c.toLowerCase() !== cond.toLowerCase())
+        : [...currentConds, cond].slice(0, 8);
+      send("setVitals", {
+        markerId,
+        seat: marker.seat || member.seat,
+        hp: Number(marker.hp) || 0,
+        tempHp: Number(marker.tempHp) || 0,
+        conditions: nextConds,
+      });
+    });
+    condPicker.append(chip);
+  }
+  details.append(condPicker);
 
   const vitals = document.createElement("form");
   vitals.className = "stack";

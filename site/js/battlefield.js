@@ -457,9 +457,49 @@ export function createBattlefield(container, options = {}) {
       shadowBlur: 4,
       shadowOpacity: 0.85,
     });
+    const hpBarBg = new Konva.Rect({
+      height: 5,
+      cornerRadius: 2.5,
+      fill: "rgba(8, 18, 14, 0.88)",
+      stroke: "rgba(255, 255, 255, 0.25)",
+      strokeWidth: 0.75,
+      listening: false,
+    });
+    const hpBarFill = new Konva.Rect({
+      height: 5,
+      cornerRadius: 2.5,
+      fill: "#56b389",
+      listening: false,
+    });
+    const hpBarTemp = new Konva.Rect({
+      height: 5,
+      cornerRadius: 2.5,
+      fill: "#6eb5ff",
+      visible: false,
+      listening: false,
+    });
+    const condBg = new Konva.Rect({
+      height: 13,
+      cornerRadius: 6,
+      fill: "rgba(24, 16, 6, 0.92)",
+      stroke: "#e8c35a",
+      strokeWidth: 1,
+      visible: false,
+      listening: false,
+    });
+    const condText = new Konva.Text({
+      text: "",
+      fontSize: 9,
+      fontFamily: "system-ui, -apple-system, sans-serif",
+      fontStyle: "bold",
+      fill: "#ffe28a",
+      align: "center",
+      visible: false,
+      listening: false,
+    });
     const hp = new Konva.Text({
       text: "",
-      fontSize: 11,
+      fontSize: 10,
       fontFamily: "Crimson Pro, Georgia, serif",
       fill: "#f5f5f5",
       align: "center",
@@ -469,7 +509,7 @@ export function createBattlefield(container, options = {}) {
       shadowBlur: 3,
       shadowOpacity: 0.9,
     });
-    group.add(circle, portraitClip, label, hp);
+    group.add(circle, portraitClip, label, hpBarBg, hpBarFill, hpBarTemp, hp, condBg, condText);
     group.on("click tap", () => {
       state.selectedMarkerId = seat;
       state.onSelectSeat(seat);
@@ -520,6 +560,11 @@ export function createBattlefield(container, options = {}) {
       portraitClip,
       label,
       hp,
+      hpBarBg,
+      hpBarFill,
+      hpBarTemp,
+      condBg,
+      condText,
       portraitUrl: null,
       moveTween: null,
       tweenTarget: null,
@@ -616,16 +661,25 @@ export function createBattlefield(container, options = {}) {
         token.label.offsetX(token.label.width() / 2);
         token.label.offsetY(token.label.height() / 2);
         token.hp.visible(false);
+        token.hpBarBg.visible(false);
+        token.hpBarFill.visible(false);
+        token.hpBarTemp.visible(false);
+        token.condBg.visible(false);
+        token.condText.visible(false);
         token.lastFt = { xFt: Number(xFt), yFt: Number(yFt) };
         return;
       }
 
       if (marker.themeColor) token.circle.fill(marker.themeColor);
-      token.circle.opacity(opacity);
-      token.circle.dash(marker.hidden ? [5, 4] : onTray ? [6, 4] : []);
-      token.circle.stroke(selected ? "#f5f5f5" : seatColors.stroke);
+      const isKo = Number(marker.hp) <= 0;
+      const effectiveOpacity = isKo ? Math.min(opacity, 0.45) : opacity;
+      token.circle.opacity(effectiveOpacity);
+      token.circle.dash(marker.hidden ? [5, 4] : onTray ? [6, 4] : marker.activated ? [4, 3] : []);
+      token.circle.stroke(selected ? "#f5f5f5" : isKo ? "#e06060" : seatColors.stroke);
       token.circle.strokeWidth(selected ? 4 : marker.activated ? 2 : onTray ? 2 : 3);
       token.hp.visible(true);
+      token.hpBarBg.visible(true);
+      token.hpBarFill.visible(true);
 
       const imageUrl = marker.imageUrl || null;
       const hasPortrait = Boolean(imageUrl);
@@ -671,9 +725,57 @@ export function createBattlefield(container, options = {}) {
         token.label.offsetY(token.label.height() / 2);
       }
 
-      token.hp.text(`HP ${marker.hp}${marker.tempHp ? `+${marker.tempHp}` : ""}`);
+      const warbandUnits = game.warbands?.[marker.seat]?.units || [];
+      const unitRec = warbandUnits.find((u) => u.unitId === marker.unitId);
+      const maxHp = Math.max(
+        1,
+        Number(marker.maxHp) || Number(unitRec?.hp) || Math.max(Number(marker.hp) || 0, 1)
+      );
+      const curHp = Math.max(0, Number(marker.hp) || 0);
+      const ratio = Math.min(1, curHp / maxHp);
+      const barW = Math.max(24, radius * 1.9);
+      const barY = radius + 2;
+      token.hpBarBg.width(barW);
+      token.hpBarBg.x(-barW / 2);
+      token.hpBarBg.y(barY);
+      token.hpBarFill.width(barW * ratio);
+      token.hpBarFill.x(-barW / 2);
+      token.hpBarFill.y(barY);
+      token.hpBarFill.fill(ratio > 0.5 ? "#56b389" : ratio > 0.25 ? "#e0a84b" : "#e06060");
+      if (Number(marker.tempHp) > 0) {
+        const tempW = Math.min(barW * 0.45, Math.max(4, (Number(marker.tempHp) / maxHp) * barW));
+        token.hpBarTemp.visible(true);
+        token.hpBarTemp.width(tempW);
+        token.hpBarTemp.x(barW / 2 - tempW);
+        token.hpBarTemp.y(barY);
+      } else {
+        token.hpBarTemp.visible(false);
+      }
+
+      token.hp.text(`${marker.hp}${marker.tempHp ? `+${marker.tempHp}` : ""}`);
       token.hp.offsetX(token.hp.width() / 2);
-      token.hp.y(radius * 0.35);
+      token.hp.y(barY + 6);
+
+      const conds = Array.isArray(marker.conditions) ? marker.conditions.filter(Boolean) : [];
+      if (conds.length) {
+        const first = String(conds[0]).trim();
+        const short = first.length > 10 ? `${first.slice(0, 9)}…` : first;
+        const badgeText = conds.length > 1 ? `${short} +${conds.length - 1}` : short;
+        token.condText.text(badgeText);
+        const padX = 5;
+        const pillW = token.condText.width() + padX * 2;
+        const pillY = -radius - 15;
+        token.condBg.width(pillW);
+        token.condBg.x(-pillW / 2);
+        token.condBg.y(pillY);
+        token.condText.x(-token.condText.width() / 2);
+        token.condText.y(pillY + 2);
+        token.condBg.visible(true);
+        token.condText.visible(true);
+      } else {
+        token.condBg.visible(false);
+        token.condText.visible(false);
+      }
     });
     tokenLayer.batchDraw();
     mapLayer.batchDraw();
