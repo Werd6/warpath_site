@@ -475,7 +475,7 @@ function renderUnitRow(unit, { editable }) {
   const row = el("li", { className: `ab-unit${deceased ? " ab-unit--dead" : ""}` });
   row.append(tokenAvatar(unit.imageUrl, unit.name, { level: unit.level, deceased }));
   const info = el("div", { className: "ab-unit__info" });
-  info.append(el("span", { className: "ab-unit__name", textContent: unit.name }));
+  info.append(el("span", { className: "ab-unit__name", textContent: unit.name, title: unit.name }));
   const meta = [`${unit.size || "Medium"} · ${unit.baseSizeFt ?? 5} ft`];
   if (deceased) meta.unshift("Fallen");
   info.append(el("span", { className: "ab-unit__meta", textContent: meta.join(" · ") }));
