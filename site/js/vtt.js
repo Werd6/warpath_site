@@ -10,7 +10,7 @@ import {
   setDoc,
   where,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { createBattlefield } from "./battlefield.js?v=leave1";
+import { createBattlefield } from "./battlefield.js?v=webp1";
 import { auth, call, db, friendlyError, setStatus, watchUser } from "./client.js";
 import { isCalibrated, isOnDeploymentTray } from "./geometry.js";
 import { enableHudDrag } from "./hud-drag.js?v=3";

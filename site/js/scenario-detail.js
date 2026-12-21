@@ -534,7 +534,7 @@ window.WarpathScenarioDetail = window.WarpathScenarioDetail || {};
     if (altText) img.alt = altText;
     img.loading = "eager";
     img.classList.remove("hidden");
-    img.src = assetUrl(mapImage);
+    img.src = assetUrl(mapImage).replace(/^(\/gallery\/.+)\.png$/i, "$1.webp");
 
     if (img.complete && img.naturalWidth > 0) {
       revealMapImage(img, placeholder);

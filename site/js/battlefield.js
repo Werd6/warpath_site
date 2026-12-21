@@ -392,8 +392,16 @@ export function createBattlefield(container, options = {}) {
     return new Promise((resolve, reject) => {
       const image = new window.Image();
       image.onload = () => resolve(image);
-      image.onerror = () => reject(new Error("Map image failed to load."));
-      image.src = src;
+      const webp = src.replace(/^(\/gallery\/.+)\.png$/i, "$1.webp");
+      image.onerror = () => {
+        if (image.src.endsWith(".webp") && webp !== src) {
+          image.onerror = () => reject(new Error("Map image failed to load."));
+          image.src = src;
+          return;
+        }
+        reject(new Error("Map image failed to load."));
+      };
+      image.src = webp;
     });
   }
 

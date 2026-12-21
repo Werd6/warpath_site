@@ -28,6 +28,11 @@ function assetUrl(path) {
   return path ? encodeURI(path) : "";
 }
 
+// Bundled gallery art ships a .webp twin for display; downloads keep the original PNG.
+function displayUrl(path) {
+  return assetUrl(path).replace(/^(\/gallery\/.+)\.png$/i, "$1.webp");
+}
+
 function assetFilename(path) {
   if (!path) return "download";
   return path.split("/").pop() || "download";
@@ -105,7 +110,7 @@ function wireGalleryImage(element, imagePath, altText, { portrait = false } = {}
   img.alt = altText;
   img.loading = "eager";
   img.classList.remove("hidden");
-  img.src = assetUrl(imagePath);
+  img.src = displayUrl(imagePath);
 
   if (img.complete && img.naturalWidth > 0) {
     reveal();

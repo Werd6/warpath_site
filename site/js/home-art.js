@@ -17,7 +17,7 @@
       { once: true }
     );
     img.alt = alt;
-    img.src = assetUrl(path);
+    img.src = assetUrl(path).replace(/^(\/gallery\/.+)\.png$/i, "$1.webp");
   }
 
   const heroLabels = {
