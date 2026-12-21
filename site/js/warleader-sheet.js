@@ -722,7 +722,6 @@ function heroHtml(payload, build) {
     actions.push(`<a href="${escapeHtml(payload.backHref)}">${escapeHtml(payload.backLabel || "Back")}</a>`);
   }
 
-  const notes = typeof payload.notes === "string" ? payload.notes.trim() : "";
   return `
     <header class="wl-hero">
       <div class="wl-hero__copy">
@@ -732,7 +731,6 @@ function heroHtml(payload, build) {
           ancestry ? ` · ${escapeHtml(ancestry)}` : ""
         }${background ? ` · ${escapeHtml(background)}` : ""}</p>
         ${detailChips.length ? `<div class="wl-stat-row wl-hero__chips">${detailChips.join("")}</div>` : ""}
-        ${notes ? `<p class="wl-hero__notes">${escapeHtml(notes)}</p>` : ""}
         ${actions.length ? `<div class="wl-hero__actions">${actions.join("")}</div>` : ""}
       </div>
       <div class="wl-portrait" aria-hidden="${imageUrl ? "false" : "true"}">
