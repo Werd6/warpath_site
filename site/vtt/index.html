@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="icon" href="/assets/brand/favicon-32.png?v=3" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=3" />
-    <link rel="stylesheet" href="/css/app.css?v=logo2" />
+    <link rel="stylesheet" href="/css/app.css?v=chat1" />
     <link rel="stylesheet" href="/css/scenario-modal.css?v=1" />
     <link rel="stylesheet" href="/css/exploration.css?v=3" />
     <script src="https://unpkg.com/konva@9.3.20/konva.min.js"></script>
@@ -81,6 +81,33 @@
 
     <aside id="dice-tray" class="dice-tray" hidden></aside>
 
+    <aside id="chat-panel" class="chat-panel" hidden aria-label="Chat">
+      <header class="chat-panel__head hud-drag-handle" title="Drag to move">
+        <h3>Chat</h3>
+        <button type="button" class="secondary chat-panel__close" id="chat-close">
+          Hide
+        </button>
+      </header>
+      <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <select id="chat-whisper" aria-label="Send to" title="Send message to…">
+          <option value="">Everyone</option>
+        </select>
+        <input
+          id="chat-text"
+          class="chat-form__input"
+          type="text"
+          maxlength="500"
+          autocomplete="off"
+          placeholder="Message the room…"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </aside>
+    <button type="button" id="chat-fab" class="chat-fab" hidden>
+      Chat<span id="chat-fab-badge" class="tool-rail__badge" hidden></span>
+    </button>
+
     <aside id="notes-sheet" class="notes-sheet" hidden>
       <header class="notes-sheet__head hud-drag-handle" title="Drag to move · double-click to reset">
         <h3>Your notes</h3>
@@ -115,6 +142,6 @@
       </div>
     </dialog>
 
-    <script type="module" src="/js/vtt.js?v=webp1"></script>
+    <script type="module" src="/js/vtt.js?v=chat1"></script>
   </body>
 </html>

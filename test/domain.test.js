@@ -293,3 +293,68 @@ test("dice formulas are parsed and rolled on the server", () => {
     multi.result.payload.rolls.reduce((sum, value) => sum + value, 0) + 8
   );
 });
+
+test("chat messages are trimmed, stored with the sender's name, and whispers resolve the target", () => {
+  const game = joinLobby(lobby(), { uid: guest, displayName: "Bea" }).game;
+  assert.deepEqual(canonicalPayload("chatMessage", { text: "  hello\n  there  " }), {
+    text: "hello there",
+    whisperToUid: null,
+  });
+  assert.throws(() => canonicalPayload("chatMessage", { text: "   " }), DomainError);
+  assert.throws(() => canonicalPayload("chatMessage", { text: "x".repeat(501) }), DomainError);
+  assert.throws(
+    () => canonicalPayload("chatMessage", { text: "hi", whisperToUid: "nope!" }),
+    DomainError
+  );
+
+  const pub = applyCommandToState(game, {
+    uid: guest,
+    type: "chatMessage",
+    expectedRevision: game.revision,
+    canonical: canonicalPayload("chatMessage", { text: "nice hit" }),
+  });
+  assert.equal(pub.event.payload.displayName, "Bea");
+  assert.equal(pub.event.payload.whisperToUid, null);
+  assert.equal(pub.event.visibility, "members");
+
+  const whisper = applyCommandToState(pub.game, {
+    uid: guest,
+    type: "chatMessage",
+    expectedRevision: pub.game.revision,
+    canonical: canonicalPayload("chatMessage", { text: "psst", whisperToUid: host }),
+  });
+  assert.equal(whisper.event.payload.whisperToUid, host);
+  assert.equal(whisper.event.payload.whisperToName, "Ada");
+  assert.equal(whisper.event.visibility, "whisper");
+
+  assert.throws(
+    () =>
+      applyCommandToState(whisper.game, {
+        uid: guest,
+        type: "chatMessage",
+        expectedRevision: whisper.game.revision,
+        canonical: canonicalPayload("chatMessage", { text: "me?", whisperToUid: guest }),
+      }),
+    (error) => error.code === "invalid-argument"
+  );
+  assert.throws(
+    () =>
+      applyCommandToState(whisper.game, {
+        uid: guest,
+        type: "chatMessage",
+        expectedRevision: whisper.game.revision,
+        canonical: canonicalPayload("chatMessage", { text: "anyone?", whisperToUid: "outsider1" }),
+      }),
+    (error) => error.code === "invalid-argument"
+  );
+  assert.throws(
+    () =>
+      applyCommandToState(whisper.game, {
+        uid: "outsider1",
+        type: "chatMessage",
+        expectedRevision: whisper.game.revision,
+        canonical: canonicalPayload("chatMessage", { text: "intruder" }),
+      }),
+    DomainError
+  );
+});

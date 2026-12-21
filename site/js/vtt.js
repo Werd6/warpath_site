@@ -30,6 +30,14 @@ const toolRail = document.querySelector("#tool-rail");
 const toolFlyout = document.querySelector("#tool-flyout");
 const activationDock = document.querySelector("#activation-dock");
 const diceTray = document.querySelector("#dice-tray");
+const chatPanel = document.querySelector("#chat-panel");
+const chatFeed = document.querySelector("#chat-feed");
+const chatForm = document.querySelector("#chat-form");
+const chatText = document.querySelector("#chat-text");
+const chatWhisper = document.querySelector("#chat-whisper");
+const chatCloseBtn = document.querySelector("#chat-close");
+const chatFab = document.querySelector("#chat-fab");
+const chatFabBadge = document.querySelector("#chat-fab-badge");
 const notesSheet = document.querySelector("#notes-sheet");
 const notesText = document.querySelector("#notes-sheet-text");
 const notesStatus = document.querySelector("#notes-sheet-status");
@@ -83,6 +91,10 @@ let toolAoeKind = "burst";
 let toolAoeSizeFt = 30;
 let toolAoeWidthFt = 5;
 let diceTrayOpen = false;
+let chatOpen = false;
+let chatPrimed = false;
+let lastReadChatRevision = 0;
+let whisperOptionsSignature = "";
 let explorationDicePrimed = false;
 let activationOpen = false;
 let notesOpen = false;
@@ -220,6 +232,13 @@ function eventLine(event) {
   }
   if (event.type === "setRound") {
     return `#${event.revision} round ${payload.round}`;
+  }
+  if (event.type === "chatMessage") {
+    const whisperHidden =
+      payload.whisperToUid && event.actorUid !== user?.uid && payload.whisperToUid !== user?.uid;
+    if (whisperHidden) return `#${event.revision} whisper (hidden)`;
+    const to = payload.whisperToUid ? ` → ${payload.whisperToName || "player"} (whisper)` : "";
+    return `#${event.revision} ${payload.displayName || "player"}${to}: ${payload.text || ""}`;
   }
   if (event.type === "rollDice") {
     return `#${event.revision} ${payload.displayName || "player"} rolled ${payload.formula}: [${(payload.rolls || []).join(", ")}]${payload.modifier ? (payload.modifier > 0 ? `+${payload.modifier}` : payload.modifier) : ""} = ${payload.total}`;
@@ -1697,6 +1716,7 @@ const TOOL_ICONS = {
   token:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg>',
   dice: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
   notes:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/><path d="M9 13h6M9 17h6"/></svg>',
   activations:
@@ -2095,7 +2115,7 @@ function openCurrentScenarioRules() {
 function syncRodeoSheetClass() {
   document.body.classList.toggle(
     "rodeo-sheet-open",
-    Boolean(diceTrayOpen || activationOpen || notesOpen)
+    Boolean(diceTrayOpen || activationOpen || notesOpen || chatOpen)
   );
 }
 
@@ -2105,6 +2125,7 @@ function setToolMode(mode) {
     if (diceTrayOpen) {
       activationOpen = false;
       notesOpen = false;
+      chatOpen = false;
     }
     toolMode = "select";
   } else if (mode === "activations") {
@@ -2112,6 +2133,7 @@ function setToolMode(mode) {
     if (activationOpen) {
       diceTrayOpen = false;
       notesOpen = false;
+      chatOpen = false;
     }
     toolMode = "select";
   } else if (mode === "notes") {
@@ -2119,6 +2141,15 @@ function setToolMode(mode) {
     if (notesOpen) {
       diceTrayOpen = false;
       activationOpen = false;
+      chatOpen = false;
+    }
+    toolMode = "select";
+  } else if (mode === "chat") {
+    chatOpen = !chatOpen;
+    if (chatOpen) {
+      diceTrayOpen = false;
+      activationOpen = false;
+      notesOpen = false;
     }
     toolMode = "select";
   } else if (mode === "rules") {
@@ -2137,6 +2168,12 @@ function setToolMode(mode) {
   renderToolRail();
   renderToolFlyout();
   if (diceTray) diceTray.hidden = !diceTrayOpen;
+  if (chatPanel) chatPanel.hidden = !chatOpen;
+  syncChatFab();
+  if (chatOpen) {
+    renderChat(latestEvents);
+    chatText?.focus();
+  }
   syncNotesSheet(latest);
   if (latest && user) {
     renderDiceTray(latestEvents);
@@ -2156,6 +2193,7 @@ function renderToolRail() {
     ["pointer", "Pointer"],
     ["token", "Token"],
     ["activations", "Activations"],
+    ["chat", "Chat"],
     ["rules", "Scenario rules"],
     ["notes", "Notes"],
     ["dice", "Dice"],
@@ -2164,6 +2202,7 @@ function renderToolRail() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "tool-rail__btn";
+    btn.dataset.mode = id;
     const active =
       id === "dice"
         ? diceTrayOpen
@@ -2171,11 +2210,21 @@ function renderToolRail() {
           ? activationOpen
           : id === "notes"
             ? notesOpen
-            : toolMode === id;
+            : id === "chat"
+              ? chatOpen
+              : toolMode === id;
     if (active) btn.classList.add("is-active");
     btn.dataset.tooltip = label;
     btn.setAttribute("aria-label", label);
     btn.innerHTML = TOOL_ICONS[id];
+    if (id === "chat") {
+      const badge = document.createElement("span");
+      badge.className = "tool-rail__badge";
+      const unread = chatUnreadCount();
+      badge.textContent = unread > 99 ? "99+" : String(unread);
+      badge.hidden = unread === 0;
+      btn.append(badge);
+    }
     btn.addEventListener("click", () => setToolMode(id));
     toolRail.append(btn);
   }
@@ -2494,6 +2543,113 @@ function renderDiceTray(events) {
   diceTray.append(list);
 }
 
+function chatEventVisible(event) {
+  const payload = event.payload || {};
+  if (!payload.whisperToUid) return true;
+  return event.actorUid === user?.uid || payload.whisperToUid === user?.uid;
+}
+
+function chatFeedEvents(events) {
+  return (events || []).filter(
+    (event) =>
+      (event.type === "chatMessage" || event.type === "rollDice") && chatEventVisible(event)
+  );
+}
+
+function chatUnreadCount(events = latestEvents) {
+  if (chatOpen) return 0;
+  return chatFeedEvents(events).filter(
+    (event) => (event.revision || 0) > lastReadChatRevision && event.actorUid !== user?.uid
+  ).length;
+}
+
+function syncChatFab() {
+  if (chatFabBadge) {
+    const unread = chatUnreadCount();
+    chatFabBadge.hidden = unread === 0;
+    chatFabBadge.textContent = unread > 99 ? "99+" : String(unread);
+  }
+  const railBadge = toolRail?.querySelector('[data-mode="chat"] .tool-rail__badge');
+  if (railBadge) {
+    const unread = chatUnreadCount();
+    railBadge.hidden = unread === 0;
+    railBadge.textContent = unread > 99 ? "99+" : String(unread);
+  }
+  if (chatFab) {
+    chatFab.hidden = chatOpen || !latest || isMapPhase(latest?.phase);
+  }
+}
+
+function syncWhisperOptions() {
+  if (!chatWhisper || !latest?.members) return;
+  const entries = Object.entries(latest.members).filter(([uid]) => uid !== user?.uid);
+  const signature = entries.map(([uid, member]) => `${uid}:${member.displayName || ""}`).join("|");
+  if (signature === whisperOptionsSignature) return;
+  whisperOptionsSignature = signature;
+  const current = chatWhisper.value;
+  chatWhisper.replaceChildren(new Option("Everyone", ""));
+  for (const [uid, member] of entries) {
+    chatWhisper.append(new Option(member.displayName || uid, uid));
+  }
+  if (current && entries.some(([uid]) => uid === current)) chatWhisper.value = current;
+}
+
+function renderChat(events) {
+  syncWhisperOptions();
+  const list = chatFeedEvents(events);
+  const maxRevision = list.reduce((max, event) => Math.max(max, event.revision || 0), 0);
+  if (!chatPrimed) {
+    chatPrimed = true;
+    lastReadChatRevision = maxRevision;
+  }
+  if (chatOpen) lastReadChatRevision = Math.max(lastReadChatRevision, maxRevision);
+
+  if (chatFeed) {
+    chatFeed.replaceChildren();
+    const shown = list.slice(-100);
+    if (!shown.length) {
+      chatFeed.append(
+        Object.assign(document.createElement("p"), {
+          className: "chat-empty",
+          textContent: "No messages yet. Say hello.",
+        })
+      );
+    }
+    for (const event of shown) {
+      const payload = event.payload || {};
+      const line = document.createElement("div");
+      if (event.type === "rollDice") {
+        line.className = "chat-line chat-line--roll";
+        const mod = payload.modifier
+          ? payload.modifier > 0
+            ? `+${payload.modifier}`
+            : String(payload.modifier)
+          : "";
+        line.textContent = `🎲 ${payload.displayName || "Player"} rolled ${payload.formula}: [${(payload.rolls || []).join(", ")}]${mod} = ${payload.total}`;
+      } else {
+        line.className =
+          "chat-line" +
+          (event.actorUid === user?.uid ? " chat-line--own" : "") +
+          (payload.whisperToUid ? " chat-line--whisper" : "");
+        const who = document.createElement("span");
+        who.className = "chat-line__who";
+        who.textContent = payload.displayName || "Player";
+        line.append(who);
+        if (payload.whisperToUid) {
+          const meta = document.createElement("span");
+          meta.className = "chat-line__meta";
+          meta.textContent = ` → ${payload.whisperToName || "player"} (whisper)`;
+          line.append(meta);
+        }
+        line.append(document.createTextNode(`: ${payload.text || ""}`));
+      }
+      chatFeed.append(line);
+    }
+    chatFeed.scrollTop = chatFeed.scrollHeight;
+  }
+  syncChatFab();
+}
+
 function consumeNewPings(events) {
   const list = events || [];
   if (!list.length) return;
@@ -2701,6 +2857,7 @@ function syncShellMode(game) {
     battlefield.destroy();
     battlefield = null;
   }
+  syncChatFab();
   return showRodeo;
 }
 
@@ -2797,6 +2954,7 @@ async function paint(game, events, fromCache, member) {
       phasePanel.append(done);
     }
     if (eventsEl) renderEvents(events);
+    renderChat(events);
     return;
   }
   await ensureRosterUnits(member);
@@ -2806,6 +2964,7 @@ async function paint(game, events, fromCache, member) {
     hudSignature = "";
     renderSummary(game, fromCache);
     renderEvents(events);
+    renderChat(events);
     renderControls(game, member);
     if (game.phase === "exploration") {
       if (!explorationDicePrimed) {
@@ -3001,6 +3160,7 @@ if (/^[A-Za-z0-9]{10,40}$/.test(gameId)) {
       // Map phases hide the events list; re-painting on every move was thrashing combat UI.
       if (game && isMapPhase(game.phase)) {
         renderDiceTray(events);
+        renderChat(events);
         consumeNewPings(events);
         return;
       }
@@ -3013,6 +3173,28 @@ enableHudDrag(diceTray, { id: "dice-tray" });
 enableHudDrag(notesSheet, { id: "notes-sheet" });
 enableHudDrag(activationDock, { id: "activation-dock" });
 enableHudDrag(unitDock, { id: "unit-dock" });
+enableHudDrag(chatPanel, { id: "chat-panel" });
+
+chatCloseBtn?.addEventListener("click", () => setToolMode("chat"));
+chatFab?.addEventListener("click", () => setToolMode("chat"));
+chatForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const text = chatText?.value.trim() || "";
+  if (!text) return;
+  const whisperToUid = chatWhisper?.value || null;
+  const sent = await send("chatMessage", { text, whisperToUid });
+  if (sent && chatText) {
+    chatText.value = "";
+    chatText.focus();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.key.toLowerCase() !== "c") return;
+  if (event.target?.closest?.("input, textarea, select, [contenteditable]")) return;
+  if (!latest || !user) return;
+  setToolMode("chat");
+});
 
 notesText?.addEventListener("input", () => {
   if (notesText.value.length > NOTES_MAX) {

@@ -551,6 +551,123 @@ a:hover { color: #72c9a3; }
 .dice-tray__custom {
   margin: 0;
 }
+.chat-panel {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.85rem;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  width: min(340px, calc(100vw - 1.5rem));
+  height: min(52vh, 26rem);
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(16, 16, 16, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.chat-panel[hidden] { display: none !important; }
+.chat-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.chat-panel__head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.chat-panel__close {
+  min-width: auto;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+}
+.chat-feed {
+  overflow-y: auto;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding-right: 0.15rem;
+  min-height: 0;
+}
+.chat-line {
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.chat-line--own {
+  background: rgba(86, 179, 137, 0.14);
+}
+.chat-line--whisper {
+  border: 1px dashed rgba(232, 195, 90, 0.55);
+  background: rgba(232, 195, 90, 0.08);
+}
+.chat-line--roll {
+  background: rgba(110, 170, 235, 0.1);
+  font-size: 0.88rem;
+}
+.chat-line__who {
+  font-weight: 600;
+}
+.chat-line__meta {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.82rem;
+}
+.chat-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+.chat-form {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+}
+.chat-form select {
+  max-width: 8.5rem;
+}
+.chat-form__input {
+  flex: 1;
+  min-width: 0;
+}
+.chat-fab {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.85rem;
+  z-index: 49;
+  min-width: auto;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+}
+.chat-fab[hidden] { display: none !important; }
+.tool-rail__badge {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #d4543a;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  text-align: center;
+  pointer-events: none;
+}
+.chat-fab .tool-rail__badge {
+  position: static;
+  display: inline-block;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
 .token-place-form {
   position: absolute;
   z-index: 36;

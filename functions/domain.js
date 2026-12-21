@@ -27,6 +27,7 @@ const ROUND_MIN = 0;
 const ROUND_MAX = 999;
 const CONDITION_MAX = 8;
 const CONDITION_LEN = 40;
+const CHAT_TEXT_MAX = 500;
 const INVITE_TTL_MS = 48 * 60 * 60 * 1000;
 const COMMAND_TYPES = new Set([
   "setLevel",
@@ -38,6 +39,7 @@ const COMMAND_TYPES = new Set([
   "setActivated",
   "setRound",
   "rollDice",
+  "chatMessage",
   "pingAt",
   "placeAoe",
   "clearAoe",
@@ -393,6 +395,24 @@ function canonicalPayload(type, payload) {
     const parsed = parseDiceFormula(source.formula);
     return { formula: parsed.formula };
   }
+  if (type === "chatMessage") {
+    const rawText = typeof source.text === "string" ? source.text : "";
+    const text = rawText.replace(/\s+/g, " ").trim();
+    if (text.length < 1) {
+      throw new DomainError("invalid-argument", "Message can't be empty.");
+    }
+    if (text.length > CHAT_TEXT_MAX) {
+      throw new DomainError("invalid-argument", `Message must be at most ${CHAT_TEXT_MAX} characters.`);
+    }
+    let whisperToUid = null;
+    if (source.whisperToUid != null && source.whisperToUid !== "") {
+      whisperToUid = String(source.whisperToUid);
+      if (!/^[A-Za-z0-9_-]{8,128}$/.test(whisperToUid)) {
+        throw new DomainError("invalid-argument", "whisperToUid is not valid.");
+      }
+    }
+    return { text, whisperToUid };
+  }
   if (type === "pingAt") {
     return {
       xFt: validateCoord(source.xFt, "xFt"),
@@ -738,6 +758,25 @@ function applyCommandToState(game, { uid, type, expectedRevision, canonical }) {
       seat: actor.seat,
       displayName: actor.displayName,
     };
+  } else if (type === "chatMessage") {
+    let whisperToName = null;
+    if (canonical.whisperToUid) {
+      if (canonical.whisperToUid === uid) {
+        throw new DomainError("invalid-argument", "You can't whisper to yourself.");
+      }
+      const target = next.members[canonical.whisperToUid];
+      if (!target) {
+        throw new DomainError("invalid-argument", "That player isn't in this room.");
+      }
+      whisperToName = target.displayName;
+    }
+    stored = {
+      text: canonical.text,
+      seat: actor.seat,
+      displayName: actor.displayName,
+      whisperToUid: canonical.whisperToUid || null,
+      whisperToName,
+    };
   } else if (type === "pingAt") {
     stored = {
       xFt: canonical.xFt,
@@ -857,7 +896,7 @@ function applyCommandToState(game, { uid, type, expectedRevision, canonical }) {
       type,
       payload: stored,
       revision: next.revision,
-      visibility: "members",
+      visibility: stored?.whisperToUid ? "whisper" : "members",
     },
     result: {
       duplicate: false,
