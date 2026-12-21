@@ -72,6 +72,8 @@ let queuedMove = null;
 let selectedSeat = null;
 let selectedMarkerId = null;
 let undoPos = null;
+const undoStack = [];
+const UNDO_STACK_MAX = 20;
 let battlefield = null;
 let battlefieldCreating = false;
 let paintSeq = 0;
@@ -1172,6 +1174,24 @@ function markerDockSignature(markerId, marker, game = null) {
   ].join("|");
 }
 
+function pushUndoMove(entry) {
+  if (!entry || entry.markerId == null) return;
+  undoStack.push(entry);
+  if (undoStack.length > UNDO_STACK_MAX) undoStack.shift();
+  undoPos = undoStack[undoStack.length - 1] || null;
+  syncUnitDockUndo(entry.markerId);
+  renderToolRail();
+}
+
+async function undoLastMove() {
+  const entry = undoStack.pop();
+  if (!entry) return;
+  undoPos = undoStack[undoStack.length - 1] || null;
+  syncUnitDockUndo(selectedMarkerId);
+  renderToolRail();
+  await send("moveOwnMarker", { ...entry });
+}
+
 function syncUnitDockUndo(markerId) {
   if (!unitDock || unitDock.hidden || unitDock.dataset.markerId !== markerId) return;
   const undoBtn = unitDock.querySelector("[data-undo-move]");
@@ -1462,8 +1482,7 @@ function renderUnitDock(game, member, { force = false } = {}) {
   undo.textContent = "Undo last move";
   undo.disabled = !undoPos || undoPos.markerId !== markerId;
   undo.addEventListener("click", async () => {
-    if (!undoPos) return;
-    await send("moveOwnMarker", { ...undoPos });
+    await undoLastMove();
   });
   details.append(undo);
 
@@ -1821,6 +1840,7 @@ const TOOL_ICONS = {
   snap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
   clearAoe:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 8l8 8M16 8l-8 8"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   reset:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5"/><path d="M20 4v6h-6"/><path d="M20 12a8 8 0 0 1-14 5"/><path d="M4 20v-6h6"/></svg>',
 };
@@ -2339,6 +2359,18 @@ function renderToolRail() {
     renderToolRail();
   });
   toolRail.append(snapBtn);
+
+  const undoBtn = document.createElement("button");
+  undoBtn.type = "button";
+  undoBtn.className = "tool-rail__btn";
+  undoBtn.dataset.tooltip = undoStack.length ? `Undo move (${undoStack.length})` : "Undo move";
+  undoBtn.setAttribute("aria-label", "Undo last move");
+  undoBtn.disabled = undoStack.length === 0;
+  undoBtn.innerHTML = TOOL_ICONS.undo;
+  undoBtn.addEventListener("click", () => {
+    undoLastMove();
+  });
+  toolRail.append(undoBtn);
 
   const clearBtn = document.createElement("button");
   clearBtn.type = "button";
@@ -3098,12 +3130,11 @@ async function paint(game, events, fromCache, member) {
             const key = markerId || latest?.members?.[user?.uid]?.seat;
             const own = key != null ? latest?.markers?.[key] : null;
             if (own || undoFrom) {
-              undoPos = {
+              pushUndoMove({
                 xFt: undoFrom?.xFt ?? own.xFt,
                 yFt: undoFrom?.yFt ?? own.yFt,
                 markerId: key,
-              };
-              syncUnitDockUndo(key);
+              });
             }
             if (
               latest?.phase === "deployment" &&
@@ -3284,10 +3315,17 @@ chatForm?.addEventListener("submit", async (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
-  if (event.metaKey || event.ctrlKey || event.altKey) return;
-  if (event.key.toLowerCase() !== "c") return;
   if (event.target?.closest?.("input, textarea, select, [contenteditable]")) return;
   if (!latest || !user) return;
+  if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "z") {
+    if (isMapPhase(latest.phase) && undoStack.length) {
+      event.preventDefault();
+      undoLastMove();
+    }
+    return;
+  }
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.key.toLowerCase() !== "c") return;
   setToolMode("chat");
 });
 
