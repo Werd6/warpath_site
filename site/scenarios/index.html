@@ -8,43 +8,48 @@
       name="description"
       content="Browse all Warpath scenarios: narrative, battlefield setup, deployment, and victory conditions."
     />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Warpath" />
+    <meta property="og:title" content="Scenarios | Warpath" />
+    <meta property="og:description" content="Browse all Warpath scenarios: narrative, battlefield setup, deployment, and victory conditions." />
+    <meta property="og:url" content="https://www.warpathplaytest.com/scenarios/" />
+    <meta property="og:image" content="https://www.warpathplaytest.com/assets/brand/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Warpath — narrative skirmish wargame" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/tokens.css?v=1" />
     <link rel="icon" href="/assets/brand/favicon-32.png?v=3" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=3" />
-    <link rel="stylesheet" href="/styles.css?v=22" />
+    <link rel="stylesheet" href="/styles.css?v=23" />
+    <link rel="stylesheet" href="/css/site-chrome.css?v=1" />
   </head>
   <body>
     <div class="site-shell">
-      <header class="top-nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="Warpath home">
-          <img
-            class="brand-logo"
-            src="/assets/brand/warpath-logo-white-bg-256.webp?v=3"
-            alt=""
-            width="256"
-            height="256"
-          />
-        </a>
-        <button
-          class="nav-toggle"
-          type="button"
-          data-nav-toggle
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="nav-toggle-icon" aria-hidden="true"></span>
-        </button>
-        <nav class="nav-links" id="primary-nav" aria-label="Primary">
-          <a href="/">Home</a>
-          <a href="/rules/">Rules</a>
-          <a href="/build/">Build Squad</a>
-          <a href="/online/">Play Online</a>
-          <a href="/scenarios/" aria-current="page">Scenarios</a>
-          <a href="/coop/">Co-op Campaigns</a>
-          <a href="/gallery/">Gallery</a>
-          <a href="/tools/">Tools</a>
-          <a href="/about/">About</a>
-        </nav>
+      <header class="wp-header" data-wp-header>
+        <div class="wp-header__inner">
+          <a class="wp-brand" href="/" aria-label="Warpath home">
+            <img class="wp-brand__logo" src="/assets/brand/warpath-logo-128.webp?v=3" alt="" width="128" height="128" />
+            <span class="wp-brand__word">Warpath</span>
+          </a>
+          <button class="wp-nav-toggle" type="button" data-wp-nav-toggle aria-controls="wp-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="wp-nav-toggle__icon" aria-hidden="true"></span>
+          </button>
+          <nav class="wp-nav" id="wp-nav" aria-label="Main">
+            <a href="/rules/">Rules</a>
+            <a href="/build/">Build Squad</a>
+            <a href="/scenarios/" aria-current="page">Scenarios</a>
+            <a href="/coop/">Co-op</a>
+            <a href="/gallery/">Gallery</a>
+            <a href="/tools/">Tools</a>
+            <a href="/about/">About</a>
+            <a class="wp-nav__cta" href="/online/">Play Online</a>
+          </nav>
+        </div>
       </header>
 
       <div class="page-hero">
@@ -67,20 +72,52 @@
         <div class="scenario-library-grid" id="scenario-library"></div>
       </main>
 
-      <footer class="site-footer"><p>Warpath companion site.</p></footer>
-
-      <aside class="developer-banner" aria-label="Site developer">
-        <div class="developer-banner-inner">
-          <span class="developer-banner-label">Developed by</span>
-          <span class="developer-banner-sep" aria-hidden="true">·</span>
-          <a
-            class="developer-banner-link"
-            href="https://bespokeit.llc/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Bespoke IT LLC</a>
+      <footer class="wp-footer">
+        <div class="wp-footer__inner">
+          <div class="wp-footer__brand">
+            <a class="wp-brand" href="/" aria-label="Warpath home">
+              <img class="wp-brand__logo" src="/assets/brand/warpath-logo-128.webp?v=3" alt="" width="128" height="128" loading="lazy" />
+              <span class="wp-brand__word">Warpath</span>
+            </a>
+            <p class="wp-footer__tagline">A narrative skirmish wargame of warleaders, monsters, objectives, and campaign scars.</p>
+            <span class="wp-footer__badge">Playtest 0.1</span>
+          </div>
+          <div>
+            <p class="wp-footer__heading">Learn</p>
+            <ul class="wp-footer__links">
+              <li><a href="/rules/">Rules</a></li>
+              <li><a href="/build/">Build Squad</a></li>
+              <li><a href="/scenarios/">Scenarios</a></li>
+              <li><a href="/coop/">Co-op Campaigns</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="wp-footer__heading">Play</p>
+            <ul class="wp-footer__links">
+              <li><a href="/online/">Play Online</a></li>
+              <li><a href="/account/">Account</a></li>
+              <li><a href="/armies/">Armies</a></li>
+              <li><a href="/lobby/">Lobby</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="wp-footer__heading">More</p>
+            <ul class="wp-footer__links">
+              <li><a href="/gallery/">Gallery</a></li>
+              <li><a href="/tools/">Tools</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="mailto:bespoke.it.llc@gmail.com">Contact</a></li>
+            </ul>
+          </div>
         </div>
-      </aside>
+        <div class="wp-footer__base">
+          <div class="wp-footer__base-inner">
+            <p>&copy; 2026 Warpath &middot; Playtest 0.1</p>
+            <p>Developed by <a href="https://bespokeit.llc/" target="_blank" rel="noopener noreferrer">Bespoke IT LLC</a></p>
+          </div>
+        </div>
+      </footer>
+
     </div>
 
     <dialog class="site-modal site-modal-wide" id="scenarios-detail-modal" aria-labelledby="scenarios-detail-title">
@@ -101,7 +138,7 @@
 
     <script src="/data/scenarios.js"></script>
     <script src="/js/scenario-detail.js?v=4"></script>
-    <script src="/nav.js"></script>
+    <script src="/nav.js?v=2" defer></script>
     <script src="/scenarios/scenarios.js"></script>
   </body>
 </html>

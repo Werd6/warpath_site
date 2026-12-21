@@ -4,12 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Table — Warpath</title>
+    <meta name="description" content="The Warpath online table." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Warpath" />
+    <meta property="og:title" content="Table — Warpath" />
+    <meta property="og:description" content="The Warpath online table." />
+    <meta property="og:url" content="https://www.warpathplaytest.com/vtt/" />
+    <meta property="og:image" content="https://www.warpathplaytest.com/assets/brand/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Warpath — narrative skirmish wargame" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/tokens.css?v=1" />
     <link rel="icon" href="/assets/brand/favicon-32.png?v=3" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=3" />
-    <link rel="stylesheet" href="/css/app.css?v=hud1" />
+    <link rel="stylesheet" href="/css/app.css?v=chrome1" />
+    <link rel="stylesheet" href="/css/site-chrome.css?v=1" />
     <link rel="stylesheet" href="/css/scenario-modal.css?v=1" />
     <link rel="stylesheet" href="/css/exploration.css?v=3" />
     <script src="https://unpkg.com/konva@9.3.20/konva.min.js"></script>
@@ -21,35 +36,44 @@
   </head>
   <body>
     <!-- Pre-deployment: map-free phase UI -->
-    <div id="phase-shell" class="wrap wrap-wide">
-      <header class="site-header">
-        <a class="brand" href="/"><img class="brand-logo" src="/assets/brand/warpath-logo-128.webp?v=3" alt="" width="128" height="128" />WARPATH</a>
-        <input type="checkbox" id="nav-open" class="nav-open" />
-        <label for="nav-open" class="nav-toggle" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </label>
-        <nav id="site-nav" class="site-nav">
-          <a href="/account/">Account</a>
-          <a href="/armies/">Armies</a>
-          <a href="/lobby/">Lobby</a>
-          <a href="/online/">Play Online</a>
-          <a href="/">Companion site</a>
-        </nav>
+    <div id="phase-shell">
+      <header class="wp-header" data-wp-header>
+        <div class="wp-header__inner">
+          <a class="wp-brand" href="/" aria-label="Warpath home">
+            <img class="wp-brand__logo" src="/assets/brand/warpath-logo-128.webp?v=3" alt="" width="128" height="128" />
+            <span class="wp-brand__word">Warpath</span>
+          </a>
+          <button class="wp-nav-toggle" type="button" data-wp-nav-toggle aria-controls="wp-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="wp-nav-toggle__icon" aria-hidden="true"></span>
+          </button>
+          <nav class="wp-nav" id="wp-nav" aria-label="Main">
+            <a href="/rules/">Rules</a>
+            <a href="/build/">Build Squad</a>
+            <a href="/scenarios/">Scenarios</a>
+            <a href="/coop/">Co-op</a>
+            <a href="/gallery/">Gallery</a>
+            <a href="/tools/">Tools</a>
+            <a href="/about/">About</a>
+            <a class="wp-nav__cta" href="/online/" aria-current="page">Play Online</a>
+          </nav>
+        </div>
       </header>
-      <main>
-        <h1>Table</h1>
-        <p class="status" id="status" role="status"></p>
-        <section class="card stack" id="summary">
-          <p>Loading room…</p>
-        </section>
-        <section class="card stack" id="phase-panel">
-          <p class="meta">Waiting for room state…</p>
-        </section>
-        <section class="card">
-          <h2>Committed events</h2>
-          <ul class="events" id="events"></ul>
-        </section>
-      </main>
+      <div class="wrap wrap-wide">
+        <main>
+          <h1>Table</h1>
+          <p class="status" id="status" role="status"></p>
+          <section class="card stack" id="summary">
+            <p>Loading room…</p>
+          </section>
+          <section class="card stack" id="phase-panel">
+            <p class="meta">Waiting for room state…</p>
+          </section>
+          <section class="card">
+            <h2>Committed events</h2>
+            <ul class="events" id="events"></ul>
+          </section>
+        </main>
+      </div>
     </div>
 
     <!-- Deployment+: Owlbear-style full-bleed map -->
@@ -143,5 +167,6 @@
     </dialog>
 
     <script type="module" src="/js/vtt.js?v=undo1"></script>
+    <script src="/nav.js?v=2" defer></script>
   </body>
 </html>
