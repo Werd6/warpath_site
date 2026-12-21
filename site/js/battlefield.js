@@ -670,13 +670,27 @@ export function createBattlefield(container, options = {}) {
         return;
       }
 
-      if (marker.themeColor) token.circle.fill(marker.themeColor);
+      const isAlly =
+        !state.member ||
+        marker.ownerUid === state.memberUid ||
+        (state.member.seat != null && marker.seat === state.member.seat);
+      const isPlaceholderIcon = typeof marker.imageUrl === "string" && marker.imageUrl.includes("/assets/tokens/");
+      const teamDisc = isAlly ? "#101010" : "#2c1116";
+      const teamRim = isAlly ? "#56b389" : "#e05252";
+
+      if (isPlaceholderIcon) {
+        token.circle.fill(teamDisc);
+      } else if (marker.themeColor) {
+        token.circle.fill(marker.themeColor);
+      } else {
+        token.circle.fill(seatColors.fill);
+      }
       const isKo = Number(marker.hp) <= 0;
       const effectiveOpacity = isKo ? Math.min(opacity, 0.45) : opacity;
       token.circle.opacity(effectiveOpacity);
       token.circle.dash(marker.hidden ? [5, 4] : onTray ? [6, 4] : marker.activated ? [4, 3] : []);
-      token.circle.stroke(selected ? "#f5f5f5" : isKo ? "#e06060" : seatColors.stroke);
-      token.circle.strokeWidth(selected ? 4 : marker.activated ? 2 : onTray ? 2 : 3);
+      token.circle.stroke(selected ? "#f5f5f5" : isKo ? "#e06060" : teamRim);
+      token.circle.strokeWidth(selected ? 4 : marker.activated ? 2 : onTray ? 2 : 3.5);
       token.hp.visible(true);
       token.hpBarBg.visible(true);
       token.hpBarFill.visible(true);

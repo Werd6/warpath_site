@@ -1795,3 +1795,58 @@ ul.events li { border-bottom: 1px solid var(--line); padding: 0.35rem 0; }
   .move-pad__btn[data-dir="left"] { grid-area: left; }
   .move-pad__btn[data-dir="right"] { grid-area: right; }
 }
+
+.token-picker {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.token-picker summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.token-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  max-height: 15rem;
+  overflow-y: auto;
+  padding: 0.15rem;
+}
+
+.token-picker__btn {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0d0d0d;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+}
+
+.token-picker__btn:hover {
+  border-color: rgba(86, 179, 137, 0.65);
+  background: rgba(86, 179, 137, 0.12);
+}
+
+.token-picker__btn.is-selected {
+  border-color: var(--accent);
+  background: rgba(86, 179, 137, 0.22);
+  box-shadow: 0 0 0 2px rgba(86, 179, 137, 0.35);
+}
+
+.token-picker__btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

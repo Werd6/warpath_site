@@ -8,6 +8,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import { ref as storageRef, uploadBytes } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 import { auth, call, db, friendlyError, setStatus, storage, watchUser } from "./client.js";
+import { TOKEN_ICONS } from "../data/token-icons.js?v=1";
 
 const status = document.querySelector("#status");
 const listView = document.querySelector("#list-view");
@@ -277,6 +278,43 @@ function closeUnitEditor() {
   document.querySelector("#unit-edit-overlay")?.remove();
 }
 
+function tokenIconPicker(imageInput, onChange) {
+  const wrap = el("details", { className: "token-picker span-2" });
+  const summary = el("summary", { textContent: "Choose placeholder token icon (32)" });
+  const grid = el("div", { className: "token-picker__grid" });
+  const buttons = [];
+  const syncSelected = () => {
+    const val = (imageInput.value || "").trim();
+    for (const { btn, icon } of buttons) {
+      const active = val === icon.url || val.endsWith(icon.path);
+      btn.classList.toggle("is-selected", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+  };
+  for (const icon of TOKEN_ICONS) {
+    const btn = el("button", {
+      type: "button",
+      className: "token-picker__btn",
+      title: `${icon.label} (${icon.group})`,
+      "aria-label": icon.label,
+      "aria-pressed": "false",
+    });
+    btn.append(el("img", { src: icon.path, alt: icon.label, loading: "lazy", width: 48, height: 48 }));
+    btn.addEventListener("click", () => {
+      imageInput.value = icon.url;
+      syncSelected();
+      onChange?.();
+    });
+    buttons.push({ btn, icon });
+    grid.append(btn);
+  }
+  imageInput.addEventListener("input", syncSelected);
+  imageInput.addEventListener("change", syncSelected);
+  syncSelected();
+  wrap.append(summary, grid);
+  return wrap;
+}
+
 function openUnitEditor(unit) {
   closeUnitEditor();
   const overlay = el("div", { className: "unit-edit-overlay", id: "unit-edit-overlay" });
@@ -308,6 +346,7 @@ function openUnitEditor(unit) {
       className: "span-2",
     })
   );
+  form.insertBefore(tokenIconPicker(form.elements.imageUrl), form.elements.unitNotes.closest("label"));
   const actions = el("div", { className: "row span-2" });
   actions.append(
     el("button", { type: "submit", textContent: "Save changes" }),
@@ -556,6 +595,7 @@ function ensureAddUnitForm(army, unitsRoot) {
   const refreshPreview = () => updateImagePreview(preview, imageInput.value);
   imageInput.addEventListener("input", refreshPreview);
   imageInput.addEventListener("change", refreshPreview);
+  form.insertBefore(tokenIconPicker(imageInput, refreshPreview), form.elements.unitNotes.closest("label"));
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
