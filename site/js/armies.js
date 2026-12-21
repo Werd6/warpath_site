@@ -8,7 +8,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import { ref as storageRef, uploadBytes } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 import { auth, call, db, friendlyError, setStatus, storage, watchUser } from "./client.js";
-import { TOKEN_ICONS } from "../data/token-icons.js?v=1";
+import { TOKEN_ICONS } from "../data/token-icons.js?v=2";
 
 const status = document.querySelector("#status");
 const listView = document.querySelector("#list-view");
@@ -280,7 +280,7 @@ function closeUnitEditor() {
 
 function tokenIconPicker(imageInput, onChange) {
   const wrap = el("details", { className: "token-picker span-2" });
-  const summary = el("summary", { textContent: "Choose placeholder token icon (32)" });
+  const summary = el("summary", { textContent: `Choose placeholder token icon (${TOKEN_ICONS.length})` });
   const grid = el("div", { className: "token-picker__grid" });
   const buttons = [];
   const syncSelected = () => {
