@@ -23,10 +23,10 @@
     <link rel="stylesheet" href="/css/tokens.css?v=1" />
     <link rel="icon" href="/assets/brand/favicon-32.png?v=3" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=3" />
-    <link rel="stylesheet" href="/css/app.css?v=tokens1" />
+    <link rel="stylesheet" href="/css/app.css?v=layout1" />
     <link rel="stylesheet" href="/css/site-chrome.css?v=1" />
   </head>
-  <body>
+  <body class="page-armies">
     <header class="wp-header" data-wp-header>
       <div class="wp-header__inner">
         <a class="wp-brand" href="/" aria-label="Warpath home">
@@ -59,14 +59,14 @@
     </header>
     <div class="wrap wrap-wide" id="page-wrap">
       <main>
-        <h1>Army builder</h1>
+        <h1 id="page-title">Army builder</h1>
         <p class="meta" id="page-intro">
           Roll a theme and class, import your warleader, then assemble a roster of units with statblock links and art.
         </p>
         <p class="status" id="status" role="status"></p>
 
         <section class="card stack" id="list-view">
-          <div class="row">
+          <div class="ab-list-head">
             <h2>Your armies</h2>
             <a class="button" href="/armies/new/">New army</a>
           </div>
@@ -74,12 +74,11 @@
         </section>
 
         <section id="detail-view" hidden>
-          <p class="meta"><a href="/armies/">&larr; All armies</a></p>
-          <div id="detail" class="army-builder"></div>
+          <div id="detail"></div>
         </section>
       </main>
     </div>
-    <script type="module" src="/js/armies.js?v=tokens2"></script>
+    <script type="module" src="/js/armies.js?v=layout1"></script>
     <footer class="wp-footer">
       <div class="wp-footer__inner">
         <div class="wp-footer__brand">
